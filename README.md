@@ -35,6 +35,8 @@ app/           Gradio app for the Hugging Face Space
 | `data/corpus.jsonl` | 73 official guides (French), cleaned | RAG |
 | `data/labelled_questions.csv` | 363 generated questions, 6 categories, train/val/test split by guide | Classifier |
 | `data/real_questions_test.csv` | 139 real questions from Expatriates Stack Exchange, incl. 44 off-topic | Classifier (test only) |
+| `data/rag_test_set.csv` | 20 RAG evaluation questions (15 answerable with expected answer and source, 5 to refuse) | RAG (test only) |
+| `data/rag_dev_questions.csv` | 10 practice questions for tuning the refusal threshold | RAG |
 | `data/CATEGORIES.md` | Category definitions and tie-breaking rules | Classifier |
 
 Sources and licences: Service-Public.gouv.fr / DILA (Licence Ouverte 2.0) and Expatriates Stack Exchange (CC BY-SA). Full details and attribution in [`data/DATA_README.md`](data/DATA_README.md).

@@ -1,0 +1,11 @@
+﻿id,type,question,source_ids
+d01,answerable,Is home insurance mandatory for a tenant in France?,F31300
+d02,answerable,How do I apply for a CROUS room?,F31912
+d03,answerable,What is the APL?,F12006
+d04,answerable,How do I open a bank account in France and what ID do I need?,F2413
+d05,answerable,How do I declare a médecin traitant?,F163
+d06,answerable,"I lost my residence card, what should I do?",F21032
+d07,answerable,Can a non-EU student do an apprenticeship?,F2713
+d08,no_answer,What is the best mobile phone plan for students in France?,
+d09,no_answer,How do I get a library card at the Bibliothèque nationale de France?,
+d10,no_answer,What are the income tax rates in Italy?,

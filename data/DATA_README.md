@@ -41,6 +41,13 @@ Category definitions and tie-breaking rules: `CATEGORIES.md`. Transport (3 guide
 | val | 57 |
 | test | 61 |
 
+## RAG test set
+- `rag_test_set.csv`: the 20 evaluation questions required by the brief, written by hand before the RAG pipeline was built.
+  - 15 **answerable**: each with the expected answer (taken from the guide text) and the source guide ID(s). Mix of direct questions, casual wording, questions that need the right "situation" inside a long guide, a table lookup and one question that needs two guides.
+  - 5 **no_answer**: the assistant must refuse. 4 of them are near-misses (close to a covered topic but not answered by any guide), because these are the hardest to refuse.
+- Metrics to report: answer correctness (/15), citation correctness (/15), correct refusals (/5).
+- `rag_dev_questions.csv`: 10 separate practice questions (7 answerable, 3 no-answer) for tuning the retrieval and the refusal threshold. **Tune on these, never on the 20 test questions**, or the final score is inflated.
+
 ## Real-world test set (classifier)
 - `real_questions_test.csv`: 139 real question titles from **Expatriates Stack Exchange** (expatriates.stackexchange.com), tag `france`, downloaded 21 Nov 2026 through the public Stack Exchange API (518 questions, all pages).
 - **Licence:** CC BY-SA (2.5 / 3.0 / 4.0 depending on the post date, see the `license` column). Each row keeps the original `url` for attribution. Only the titles are used; no usernames or post bodies are stored.
