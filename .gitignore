@@ -1,0 +1,17 @@
+# Raw Service-Public download (23 MB, see scripts/README.md)
+raw/
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets and local config
+.env
+*.key
+
+# OS
+.DS_Store

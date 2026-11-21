@@ -1,0 +1,364 @@
+﻿question,label,source_id,split,checked
+Do I have to validate my long-stay student visa after I arrive in France?,Visa & Residence,F2231,train,ok
+how long do i have to validate my VLS-TS once i land in france,Visa & Residence,F2231,train,ok
+What is the tax I pay when I validate my student visa?,Visa & Residence,F2231,train,ok
+"My student visa expires soon, when should I apply for a residence permit?",Visa & Residence,F2231,train,ok
+What documents do I need to renew my student residence permit?,Visa & Residence,F2231,train,ok
+Can I get a multi-year student residence card after my first year?,Visa & Residence,F2231,train,ok
+How much money per month do I need to show to get a student residence permit?,Visa & Residence,F2231,train,ok
+"The prefecture refused my student permit renewal, what can I do?",Visa & Residence,F2231,train,ok
+"I'm from Brazil and admitted to a French master's, what are the steps for my student visa?",Visa & Residence,F2231,train,ok
+can I renew my student titre de séjour online,Visa & Residence,F2231,train,ok
+What is a long-stay visa type D?,Visa & Residence,F16162,train,ok
+How do I apply for a long-stay visa to study in France?,Visa & Residence,F16162,train,ok
+How much does a long-stay visa for France cost?,Visa & Residence,F16162,train,ok
+What is the difference between a VLS-TS and a visa where I must ask for a residence card within 2 months?,Visa & Residence,F16162,train,ok
+Are some nationalities exempt from the long-stay visa?,Visa & Residence,F16162,train,ok
+Where do I submit my long-stay visa application from my home country?,Visa & Residence,F16162,train,ok
+How long must my passport be valid to get a French long-stay visa?,Visa & Residence,F16162,train,ok
+"I want to visit France for 2 months before my studies, do I need a Schengen visa?",Visa & Residence,F16146,train,ok
+How many days can I stay in the Schengen area with a short-stay visa?,Visa & Residence,F16146,train,ok
+"My Schengen visa was refused, can I appeal?",Visa & Residence,F16146,train,ok
+How much does a Schengen short-stay visa cost?,Visa & Residence,F16146,train,ok
+Does a non-European need a visa to come to France?,Visa & Residence,F21921,val,ok
+How can I check if my nationality needs a visa for France?,Visa & Residence,F21921,val,ok
+is a visa required for me if I'm only coming for 3 weeks,Visa & Residence,F21921,val,ok
+What document do I need to stay in France for more than 3 months?,Visa & Residence,F39,train,ok
+"As a non-EU citizen, can I stay longer than 3 months without a residence permit?",Visa & Residence,F39,train,ok
+Do EU citizens need a residence permit to live in France more than 3 months?,Visa & Residence,F39,train,ok
+"I'm American and staying 5 months for an exchange, which document do I need?",Visa & Residence,F39,train,ok
+What is a récépissé for a residence permit application?,Visa & Residence,F15763,test,ok
+How long is a receipt of residence permit application valid?,Visa & Residence,F15763,test,ok
+Can I work while I only have a récépissé?,Visa & Residence,F15763,test,ok
+How do I renew my récépissé if the prefecture has not decided yet?,Visa & Residence,F15763,test,ok
+Can I travel outside France with a récépissé?,Visa & Residence,F15763,test,ok
+"I applied online for my residence card and got an attestation, what is it?",Visa & Residence,F36206,val,ok
+Can I work with an attestation de dépôt de demande de carte de séjour?,Visa & Residence,F36206,val,ok
+How long is the online application attestation for a residence card valid?,Visa & Residence,F36206,val,ok
+What proof of address do I need for my residence permit application?,Visa & Residence,F33052,test,ok
+"I live with a friend, how do I prove my address for my titre de séjour?",Visa & Residence,F33052,test,ok
+"I'm staying in a hotel, what address proof can I give the prefecture?",Visa & Residence,F33052,test,ok
+"I lost my residence card, what should I do?",Visa & Residence,F21032,train,ok
+How much does a duplicate residence card cost if I lost mine?,Visa & Residence,F21032,train,ok
+"I lost my titre de séjour while travelling abroad, how do I come back?",Visa & Residence,F21032,train,ok
+"My residence permit was stolen, how do I get a new one?",Visa & Residence,F22312,train,ok
+What documents are needed to replace a stolen carte de séjour?,Visa & Residence,F22312,train,ok
+"someone stole my bag with my residence card inside, what now",Visa & Residence,F22312,train,ok
+"I have a problem with the prefecture on my residence permit application, what are my options?",Visa & Residence,F31969,test,ok
+Who can I contact if the prefecture does not answer my titre de séjour request?,Visa & Residence,F31969,test,ok
+What is the student residence card for a mobility programme?,Visa & Residence,F35796,train,ok
+"I study in another EU country, can I come to France for part of my studies?",Visa & Residence,F35796,train,ok
+Can I work with the student 'programme de mobilité' card?,Visa & Residence,F35796,train,ok
+How long is the mobility programme student card valid?,Visa & Residence,F35796,train,ok
+"I'm Italian and studying in France, do I need a residence card?",Visa & Residence,F22116,val,ok
+Can a European student ask for a residence card even if it is not mandatory?,Visa & Residence,F22116,val,ok
+How much does a residence card cost for an EU student?,Visa & Residence,F22116,val,ok
+How long is a residence card valid for a European student?,Visa & Residence,F22116,val,ok
+"As a German citizen, what do I need to enter France for a short stay?",Visa & Residence,F13512,train,ok
+Can my non-EU partner come with me to France for less than 3 months if I am European?,Visa & Residence,F13512,train,ok
+"I'm a Spanish student, what conditions apply to stay in France more than 3 months?",Visa & Residence,F2651,train,ok
+Do EU students need health insurance and enough resources to live in France?,Visa & Residence,F2651,train,ok
+When does a European get permanent residence rights in France?,Visa & Residence,F2651,train,ok
+Can I move to another EU country with my French residence permit?,Visa & Residence,F1453,train,ok
+"I have a French student titre de séjour, can I go live in Germany with it?",Visa & Residence,F1453,train,ok
+What is the 'étudiant concours' visa?,Visa & Residence,F16189,train,ok
+"I need to come to France for an entrance exam, which visa do I ask for?",Visa & Residence,F16189,train,ok
+"After passing my entrance exam with an étudiant concours visa, do I still need a VLS-TS?",Visa & Residence,F16189,train,ok
+Can I work part-time in France with a non-EU student visa?,Work & Internships,F2713,train,ok
+How many hours per year can a foreign student work in France?,Work & Internships,F2713,train,ok
+Do I need a work authorisation to have a student job as a non-European?,Work & Internships,F2713,train,ok
+Can a non-EU student sign an apprenticeship contract?,Work & Internships,F2713,train,ok
+"I'm Algerian, can I work during my studies in France?",Work & Internships,F2713,train,ok
+"I'm only in France for 6 months as a student, am I allowed to work?",Work & Internships,F2713,train,ok
+What happens if I work more hours than allowed on my student permit?,Work & Internships,F2713,train,ok
+can foreign students do an alternance in france,Work & Internships,F2713,train,ok
+Does my employer need to declare me to the prefecture if I'm a foreign student?,Work & Internships,F2713,train,ok
+Can a non-EU PhD student work as a teaching assistant?,Work & Internships,F2713,train,ok
+"I'm a European student, can I work in France without a permit?",Work & Internships,F13519,val,ok
+How many hours can an EU student work per year while studying in France?,Work & Internships,F13519,val,ok
+What happens if a European student works more than 964 hours a year?,Work & Internships,F13519,val,ok
+"I'm Belgian, do I need a work permit for a summer job in France?",Work & Internships,F13519,val,ok
+"I just finished my master's in France, can I stay to work?",Work & Internships,F2229,train,ok
+Which residence permit can I get to work after graduating in France?,Work & Internships,F2229,train,ok
+Does my licence professionnelle let me get a work permit after studies?,Work & Internships,F2229,train,ok
+What are the options for an international graduate who found a job in France?,Work & Internships,F2229,train,ok
+is there a list of shortage jobs that makes it easier to stay after my degree,Work & Internships,F2229,train,ok
+What salary do I need to get a work residence permit after my studies?,Work & Internships,F2229,train,ok
+What is the APS / RECE card for graduates looking for a job?,Work & Internships,F17319,train,ok
+How long can I stay in France after my degree to look for a job?,Work & Internships,F17319,train,ok
+"I went back home after my diploma, can I come back to France to job hunt?",Work & Internships,F17319,train,ok
+Can I create a company in France after my studies with a residence card?,Work & Internships,F17319,train,ok
+"My job-seeking residence card is ending, what card can I ask for next?",Work & Internships,F17319,train,ok
+Is an internship agreement (convention de stage) mandatory?,Work & Internships,F16734,test,ok
+What is the maximum length of an internship in France?,Work & Internships,F16734,test,ok
+Is my internship paid in France?,Work & Internships,F16734,test,ok
+Do interns get days off?,Work & Internships,F16734,test,ok
+Does the company have to reimburse my public transport as an intern?,Work & Internships,F16734,test,ok
+what tasks can an intern not be asked to do,Work & Internships,F16734,test,ok
+Can I do two internships in a row at the same company?,Work & Internships,F16734,test,ok
+Is there a waiting period between two interns on the same position?,Work & Internships,F16734,test,ok
+What happens if my internship is interrupted?,Work & Internships,F16734,test,ok
+Do interns have the same rights as employees for lunch and canteen?,Work & Internships,F16734,test,ok
+What is the minimum internship pay in France?,Work & Internships,F32131,train,ok
+From how many months must an internship be paid?,Work & Internships,F32131,train,ok
+Do I pay social contributions on my internship gratification?,Work & Internships,F32131,train,ok
+How is the minimum internship gratification calculated?,Work & Internships,F32131,train,ok
+how much does an intern get paid per hour minimum,Work & Internships,F32131,train,ok
+Is the internship gratification paid monthly?,Work & Internships,F32131,train,ok
+"My 3-month internship is unpaid, is that legal?",Work & Internships,F32131,train,ok
+"I'm a non-EU student coming to France for an internship, which visa do I need?",Work & Internships,F17312,train,ok
+Does my internship agreement need to be validated by the administration for my visa?,Work & Internships,F17312,train,ok
+"My internship is extended, what do I do for my residence permit?",Work & Internships,F17312,train,ok
+What resources do I need to show to get an intern visa?,Work & Internships,F17312,train,ok
+Do Canadians need their internship agreement validated for a visa?,Work & Internships,F17312,train,ok
+Can I do my internship in a French public administration?,Work & Internships,F637,train,ok
+Is an internship in the public service paid?,Work & Internships,F637,train,ok
+Do I get an internship certificate after a stage in an administration?,Work & Internships,F637,train,ok
+how long can an internship in a ministry last,Work & Internships,F637,train,ok
+Who can be accepted as an intern in a town hall?,Work & Internships,F637,train,ok
+How do I apply for housing aid as a student?,Housing,F1563,train,ok
+Can a student get APL to help pay rent?,Housing,F1563,train,ok
+Can I get CAF housing aid as an international student?,Housing,F1563,train,ok
+Am I eligible for ALS if I live in a student residence?,Housing,F1563,train,ok
+Can I get housing aid if I rent a room from a private landlord?,Housing,F1563,train,ok
+What is the APL and who can get it?,Housing,F12006,test,ok
+How is the APL amount calculated?,Housing,F12006,test,ok
+How long does the CAF take to process an APL request?,Housing,F12006,test,ok
+Is the APL paid to me or to my landlord?,Housing,F12006,test,ok
+"My APL request was rejected, can I contest it?",Housing,F12006,test,ok
+Do I have to tell the CAF if my rent changes?,Housing,F12006,test,ok
+When is the APL paid each month?,Housing,F12006,test,ok
+"What is the difference between APL, ALS and ALF?",Housing,F31864,train,ok
+"Which housing aid applies to me, APL or ALS?",Housing,F31864,train,ok
+How do I apply for a CROUS student room?,Housing,F31912,train,ok
+"I'm coming from abroad, how do I get CROUS housing?",Housing,F31912,train,ok
+When are CROUS rooms allocated?,Housing,F31912,train,ok
+What do I do once a CROUS room is offered to me?,Housing,F31912,train,ok
+Can I book a CROUS room for just a few weeks?,Housing,F31912,train,ok
+What is Lokaviz?,Housing,F31912,train,ok
+Can I renew my CROUS room for next year?,Housing,F31912,train,ok
+What is the Visale guarantee?,Housing,F33453,test,ok
+"I don't have a French guarantor, can Visale act as my guarantor?",Housing,F33453,test,ok
+How do I apply for the Visale guarantee as a student?,Housing,F33453,test,ok
+Is Visale free for students under 30?,Housing,F33453,test,ok
+what unpaid rent does visale cover,Housing,F33453,test,ok
+What is the Loca-Pass advance for the deposit?,Housing,F18490,val,ok
+Can a student get help to pay the security deposit?,Housing,F18490,val,ok
+When do I have to pay back the Loca-Pass advance?,Housing,F18490,val,ok
+How much can a landlord ask as a deposit for an unfurnished flat?,Housing,F31269,train,ok
+How long does my landlord have to give back my deposit?,Housing,F31269,train,ok
+"My landlord kept part of my deposit, is that allowed?",Housing,F31269,train,ok
+"My landlord won't return my security deposit, what can I do?",Housing,F31269,train,ok
+Can I use my deposit to pay my last month of rent?,Housing,F31269,train,ok
+What is the maximum deposit for a furnished apartment?,Housing,F31269,train,ok
+What is an état des lieux d'entrée?,Housing,F31270,train,ok
+Do I have to pay for the move-in inspection?,Housing,F31270,train,ok
+"I noticed damage after moving in, can I still add it to the inspection report?",Housing,F31270,train,ok
+"There was no check-in inventory when I moved in, what happens?",Housing,F31270,train,ok
+How does the move-out inspection work?,Housing,F33671,train,ok
+"I disagree with the move-out inspection report, how can I contest it?",Housing,F33671,train,ok
+Who pays for the état des lieux de sortie?,Housing,F33671,train,ok
+What are the rules for a flatshare in France?,Housing,F34661,train,ok
+"If my flatmate doesn't pay rent, do I have to pay for them?",Housing,F34661,train,ok
+What is a solidarity clause in a colocation lease?,Housing,F34661,train,ok
+"One of my flatmates is leaving, what happens to the lease?",Housing,F34661,train,ok
+Can each flatmate get housing aid?,Housing,F34661,train,ok
+What is the difference between a furnished and an unfurnished apartment lease?,Housing,F1165,train,ok
+What is a bail mobilité?,Housing,F1165,train,ok
+Is the lease shorter for a furnished flat?,Housing,F1165,train,ok
+How much notice do I give my landlord when I leave my flat?,Housing,F1168,train,ok
+How do I write my notice letter to leave my apartment?,Housing,F1168,train,ok
+Is the notice period shorter in Paris?,Housing,F1168,train,ok
+can i give one month notice instead of three,Housing,F1168,train,ok
+"I found a CROUS room, can I leave my private flat with a short notice?",Housing,F1168,train,ok
+Is home insurance mandatory for tenants in France?,Housing,F31300,test,ok
+When must I give my landlord the home insurance certificate?,Housing,F31300,test,ok
+What happens if I don't insure my rented flat?,Housing,F31300,test,ok
+"In a flatshare, can one person take the home insurance for everyone?",Housing,F21478,val,ok
+Who is responsible if there's water damage in our colocation?,Housing,F21478,val,ok
+How do I get a rent receipt from my landlord?,Housing,F35247,train,ok
+Is my landlord allowed to charge me for a quittance de loyer?,Housing,F35247,train,ok
+Can my landlord require a guarantor?,Housing,F31267,val,ok
+Who can be my guarantor for a rental?,Housing,F31267,val,ok
+What is the difference between a simple and a joint guarantor?,Housing,F31267,val,ok
+When does my guarantor's commitment end?,Housing,F31267,val,ok
+"My parents live abroad, can they still be my guarantor?",Housing,F31267,val,ok
+What makes a rental flat 'decent' in France?,Housing,F2042,train,ok
+What is the minimum surface for a rented room?,Housing,F2042,train,ok
+"My flat has mould and pests, what can I do?",Housing,F2042,train,ok
+Can my landlord rent me a flat with a very bad energy rating?,Housing,F2042,train,ok
+"My rented room has no heating, is that legal?",Housing,F2042,train,ok
+What is the Mobili-Jeune aid?,Housing,F33173,train,ok
+"I'm an apprentice under 30, can I get help with my rent?",Housing,F33173,train,ok
+How much is the Mobili-Jeune aid per month?,Housing,F33173,train,ok
+How do I register for French social security as an international student?,Health,F675,train,ok
+"I'm a European student with an EHIC card, do I need to register with the French social security?",Health,F675,train,ok
+"I don't have a French social security number, what do I do as a student?",Health,F675,train,ok
+Is health insurance free for students in France?,Health,F675,train,ok
+Do non-EU students have to register on the Ameli student website?,Health,F675,train,ok
+what's the website to sign up for secu as a foreign student,Health,F675,train,ok
+Do I keep my parents' health insurance if I study in France?,Health,F675,train,ok
+"I'm from Morocco, how do I get covered by the French health insurance as a student?",Health,F675,train,ok
+Am I covered by social security while I wait for my registration?,Health,F675,train,ok
+How does health insurance work for a foreigner who moves to France?,Health,F12859,val,ok
+"My country has a social security agreement with France, does it change anything?",Health,F12859,val,ok
+"I have an S1 form, how do I use it in France?",Health,F12859,val,ok
+Can I use my EHIC card while studying in France for a year?,Health,F12859,val,ok
+"I'm Swiss and moving to France to study, how does my health cover work?",Health,F12859,val,ok
+"My country has no social security agreement with France, what happens?",Health,F12859,val,ok
+What document proves I am legally in France for social security?,Health,F13842,test,ok
+Do I need a residence permit to get French social security as a non-European?,Health,F13842,test,ok
+"Ameli asks me for a proof of legal residence, which documents are accepted?",Health,F13842,test,ok
+How do I get a Carte Vitale?,Health,F265,test,ok
+"I just arrived in France, when will I get my first Carte Vitale?",Health,F265,test,ok
+"I lost my Carte Vitale, what do I do?",Health,F265,test,ok
+Is there a digital version of the Carte Vitale?,Health,F265,test,ok
+What is the Carte Vitale used for?,Health,F265,test,ok
+how often should i update my carte vitale,Health,F265,test,ok
+"My name is misspelled on my Carte Vitale, how do I fix it?",Health,F265,test,ok
+"I got a suspicious email about my Carte Vitale, is it a scam?",Health,F265,test,ok
+Do I need to declare a médecin traitant?,Health,F163,train,ok
+How do I declare my referring doctor?,Health,F163,train,ok
+What is the parcours de soins coordonnés?,Health,F163,train,ok
+Can I change my médecin traitant?,Health,F163,train,ok
+"I can't find a GP who accepts new patients, what can I do?",Health,F163,train,ok
+Can a specialist be my médecin traitant?,Health,F163,train,ok
+What is a mutuelle and do I need one?,Health,F20314,train,ok
+What does a complementary health insurance reimburse?,Health,F20314,train,ok
+How do I cancel my mutuelle?,Health,F20314,train,ok
+How much does a mutuelle cost for a student?,Health,F20314,train,ok
+Can I get a mutuelle through my student job?,Health,F20314,train,ok
+Is a mutuelle mandatory for students?,Health,F20314,train,ok
+What is the Complémentaire santé solidaire?,Health,F10027,train,ok
+Can a foreign student with low income get free top-up health insurance?,Health,F10027,train,ok
+What are the income limits for the C2S?,Health,F10027,train,ok
+How do I apply for the complémentaire santé solidaire?,Health,F10027,train,ok
+"I've been in France less than 3 months, can I apply for the C2S?",Health,F10027,train,ok
+Is the C2S free or do I pay something?,Health,F10027,train,ok
+How do I get a European Health Insurance Card from France?,Health,F34441,val,ok
+Can I use my French EHIC during a trip to Spain?,Health,F34441,val,ok
+How long is the CEAM valid?,Health,F34441,val,ok
+"I'm non-European but insured in France, can I use the CEAM in Italy?",Health,F34441,val,ok
+How do I renew my EHIC on Ameli?,Health,F34441,val,ok
+How much is a GP consultation reimbursed in France?,Health,F1069,train,ok
+How much do I pay to see a psychiatrist as a 22-year-old?,Health,F1069,train,ok
+Am I reimbursed less if I see a specialist without my médecin traitant?,Health,F1069,train,ok
+Can I see a gynaecologist without going through my GP?,Health,F1069,train,ok
+How much does a consultation with an ophthalmologist cost and how much is refunded?,Health,F1069,train,ok
+"My parents are visiting me from Belgium, what health cover do they need?",Health,F17760,train,ok
+"A doctor refused my EHIC card, what can I do?",Health,F17760,train,ok
+"I'm British, how do I get reimbursed for care in France?",Health,F17760,train,ok
+"I forgot my EHIC card at home, can I still be treated in France?",Health,F17760,train,ok
+How do I open a bank account in France?,Money & Banking,F2413,train,ok
+What documents do I need to open a bank account as a student?,Money & Banking,F2413,train,ok
+"I don't have a proof of address yet, can I still open a bank account?",Money & Banking,F2413,train,ok
+Is a bank account free in France?,Money & Banking,F2413,train,ok
+How do I close my French bank account when I leave?,Money & Banking,F2413,train,ok
+Who can use my individual bank account?,Money & Banking,F2413,train,ok
+Can my bank refuse to open an account for me as a foreigner?,Money & Banking,F2413,train,ok
+"The bank refused to open an account for me, what can I do?",Money & Banking,F2417,train,ok
+What is the droit au compte?,Money & Banking,F2417,train,ok
+How do I apply to the Banque de France for the right to an account?,Money & Banking,F2417,train,ok
+what services do I get with a droit au compte account,Money & Banking,F2417,train,ok
+Is the account opened through the droit au compte free?,Money & Banking,F2417,train,ok
+What is a bank account agreement (convention de compte)?,Money & Banking,F2909,test,ok
+Can my bank change the account fees without telling me?,Money & Banking,F2909,test,ok
+How do I terminate my bank account agreement?,Money & Banking,F2909,test,ok
+Can I contest a fee written in my convention de compte?,Money & Banking,F2909,test,ok
+Can international students get a needs-based scholarship (bourse sur critères sociaux)?,Money & Banking,F12214,train,ok
+How much is the CROUS scholarship per échelon?,Money & Banking,F12214,train,ok
+When is the bourse sur critères sociaux paid?,Money & Banking,F12214,train,ok
+For how many years can I receive the bourse?,Money & Banking,F12214,train,ok
+"As a European student, can I get a French social criteria scholarship?",Money & Banking,F12214,train,ok
+What conditions must a non-European student meet to get a CROUS scholarship?,Money & Banking,F12214,train,ok
+How do I calculate if I'm eligible for the bourse sur critères sociaux?,Money & Banking,F12214,train,ok
+What is the Dossier Social Étudiant?,Money & Banking,F12216,test,ok
+What documents do I attach to my DSE as a foreign student?,Money & Banking,F12216,test,ok
+How do I know if my DSE was validated?,Money & Banking,F12216,test,ok
+when should i submit my DSE for a scholarship,Money & Banking,F12216,test,ok
+Can I ask for a scholarship and a CROUS room in the same DSE?,Money & Banking,F12216,test,ok
+What financial help is there for students in France?,Money & Banking,F38579,train,ok
+Are there discounts on meals for students?,Money & Banking,F38579,train,ok
+Is there financial aid for international students?,Money & Banking,F38579,train,ok
+Can students get reduced prices for culture and sport?,Money & Banking,F38579,train,ok
+Are there aids for students to get a driving licence?,Money & Banking,F38579,train,ok
+Is there a reduced public transport price for students?,Money & Banking,F38579,train,ok
+What is the 1jeune1solution simulator?,Money & Banking,F38579,train,ok
+What aids can a student receive in France?,Money & Banking,F32456,train,ok
+Which financial aids is a student entitled to?,Money & Banking,F32456,train,ok
+Do I have to declare my student job salary for income tax?,Money & Banking,F1228,train,ok
+Is my internship gratification taxable?,Money & Banking,F1228,train,ok
+"I'm 23 and work part-time while studying, do I pay income tax?",Money & Banking,F1228,train,ok
+Do I have to declare my scholarship on my tax return?,Money & Banking,F1228,train,ok
+"My parents declare me on their taxes, do I still declare my part-time salary?",Money & Banking,F1228,train,ok
+Can a student get the prime d'activité?,Money & Banking,F33375,val,ok
+"I'm a foreign student working part-time, can I get the prime d'activité?",Money & Banking,F33375,val,ok
+How much do I need to earn as a student to get the activity bonus?,Money & Banking,F33375,val,ok
+How do I apply for the prime d'activité?,Money & Banking,F33375,val,ok
+When is the prime d'activité paid?,Money & Banking,F33375,val,ok
+Do I need to make a quarterly declaration for the prime d'activité?,Money & Banking,F33375,val,ok
+Can a student get the RSA?,Money & Banking,F1971,train,ok
+"I'm a student and a single parent, can I receive the RSA?",Money & Banking,F1971,train,ok
+"I'm 24, a student and I work, can I get the RSA?",Money & Banking,F1971,train,ok
+What is the state-guaranteed student loan?,Money & Banking,F986,val,ok
+Can I get a student loan without a guarantor in France?,Money & Banking,F986,val,ok
+How much can I borrow with the prêt étudiant garanti par l'État?,Money & Banking,F986,val,ok
+Can a foreign student get the state-guaranteed student loan?,Money & Banking,F986,val,ok
+What is the interest rate of the state-guaranteed student loan?,Money & Banking,F986,val,ok
+When do I start repaying the prêt étudiant garanti?,Money & Banking,F986,val,ok
+How much are university tuition fees in France this year?,Studies & Daily Life,F2865,val,ok
+What is the CVEC and do I have to pay it?,Studies & Daily Life,F2865,val,ok
+How much is the CVEC?,Studies & Daily Life,F2865,val,ok
+Can I get the CVEC refunded?,Studies & Daily Life,F2865,val,ok
+Are scholarship students exempt from tuition fees?,Studies & Daily Life,F2865,val,ok
+Do I pay twice if I'm enrolled in two degrees?,Studies & Daily Life,F2865,val,ok
+Who is exempt from paying the CVEC?,Studies & Daily Life,F2865,val,ok
+How do I pay the CVEC?,Studies & Daily Life,F2865,val,ok
+What are the registration fees for a master's at a public university?,Studies & Daily Life,F2865,val,ok
+What are the reduced tuition rates?,Studies & Daily Life,F2865,val,ok
+How does Parcoursup work?,Studies & Daily Life,F2861,train,ok
+How do I enrol in a French university outside Parcoursup?,Studies & Daily Life,F2861,train,ok
+Is the Parcoursup registration free?,Studies & Daily Life,F2861,train,ok
+When do I do my final enrolment after accepting an offer on Parcoursup?,Studies & Daily Life,F2861,train,ok
+How do I make my wishes on Parcoursup?,Studies & Daily Life,F2861,train,ok
+Who can apply through Parcoursup?,Studies & Daily Life,F2861,train,ok
+Can I take a gap year during my studies in France?,Studies & Daily Life,F33072,train,ok
+How do I ask for a césure year?,Studies & Daily Life,F33072,train,ok
+Do I keep my student card during a gap year?,Studies & Daily Life,F33072,train,ok
+Do I pay tuition during a césure?,Studies & Daily Life,F33072,train,ok
+Can I keep my scholarship during a gap year?,Studies & Daily Life,F33072,train,ok
+"What can I do during a césure year, can I work or travel?",Studies & Daily Life,F33072,train,ok
+"I'm in first year of licence and chose the wrong programme, can I switch?",Studies & Daily Life,F31063,train,ok
+can I change my major during first year at university,Studies & Daily Life,F31063,train,ok
+Who do I talk to if I want to change my licence after a few months?,Studies & Daily Life,F31063,train,ok
+What is the student-entrepreneur status?,Studies & Daily Life,F32313,test,ok
+How do I apply for the SNEE status?,Studies & Daily Life,F32313,test,ok
+What are the benefits of being a student-entrepreneur?,Studies & Daily Life,F32313,test,ok
+How long does the student entrepreneur status last?,Studies & Daily Life,F32313,test,ok
+Who can apply to be a student-entrepreneur?,Studies & Daily Life,F32313,test,ok
+What is a Pépite in the student entrepreneur programme?,Studies & Daily Life,F32313,test,ok
+Can I do an Erasmus+ exchange from my French university?,Studies & Daily Life,F378,train,ok
+Is there financial aid during an Erasmus+ mobility?,Studies & Daily Life,F378,train,ok
+How long can an Erasmus exchange last?,Studies & Daily Life,F378,train,ok
+Does my Erasmus semester count for my French diploma?,Studies & Daily Life,F378,train,ok
+Which countries can I go to with Erasmus+?,Studies & Daily Life,F378,train,ok
+Can I do an internship abroad with Erasmus+?,Studies & Daily Life,F378,train,ok
+When can I leave on an Erasmus mobility during my degree?,Studies & Daily Life,F378,train,ok
+Can I drive in France with my foreign driving licence while I study?,Studies & Daily Life,F1459,train,ok
+Do I need to exchange my non-EU licence if I'm a student?,Studies & Daily Life,F1459,train,ok
+Can I keep driving with my foreign licence after my studies end?,Studies & Daily Life,F1459,train,ok
+"I passed my driving licence at home during my studies in France, can I use it here?",Studies & Daily Life,F1459,train,ok
+Can I drive in France with my Indian licence during a 3-month stay?,Studies & Daily Life,F1459,train,ok
+How do I exchange my non-European driving licence for a French one?,Studies & Daily Life,F1460,train,ok
+Is exchanging a foreign driving licence free?,Studies & Daily Life,F1460,train,ok
+How long is my foreign driving licence valid once I settle in France?,Studies & Daily Life,F1460,train,ok
+Can I drive while my licence exchange request is processed?,Studies & Daily Life,F1460,train,ok
+Which foreign driving licences can be exchanged in France?,Studies & Daily Life,F1460,train,ok
+How long do I have to ask for the exchange of my licence after getting my residence permit?,Studies & Daily Life,F1460,train,ok
+"I have a UK driving licence, do I need to exchange it?",Studies & Daily Life,F1460,train,ok
+Do I need to exchange my EU driving licence to drive in France?,Studies & Daily Life,F1758,train,ok
+How do I exchange my Spanish driving licence for a French one?,Studies & Daily Life,F1758,train,ok
+How do I track my driving licence exchange request?,Studies & Daily Life,F1758,train,ok
+How long is the French licence I get after exchanging my EU licence valid?,Studies & Daily Life,F1758,train,ok
+What documents do I need to exchange my European driving licence?,Studies & Daily Life,F1758,train,ok
+"I never received my French driving licence after the exchange, what do I do?",Studies & Daily Life,F1758,train,ok
