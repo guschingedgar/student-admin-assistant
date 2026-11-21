@@ -9,9 +9,9 @@ Group project for **Business Data Science** (AIDAMS, ESSEC × CentraleSupélec),
 | Member | Part |
 |---|---|
 | Edgar Gusching | Data: corpus, labelled questions, test sets |
-| Jawad Mallat | RAG pipeline: chunking, embeddings, retrieval, refusal threshold |
+| Jawad Mallat | Gradio app, Hugging Face Space, reproducible notebook |
 | Adem Ben Njima | Fine-tuning: classifier, baselines and comparison |
-| Victor Henz | Gradio app, Hugging Face Space, reproducible notebook (to confirm) |
+| Victor Henz | RAG pipeline: chunking, embeddings, retrieval, refusal threshold |
 
 ## How it works
 
