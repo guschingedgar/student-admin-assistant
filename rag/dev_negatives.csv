@@ -1,0 +1,21 @@
+id,type,question,source_ids,note
+x01,no_answer,How much does a meal cost at a CROUS university restaurant?,,near-miss: F38579 mentions meal aid but gives no price
+x02,no_answer,Is there a discount railcard for students on SNCF trains?,,off-topic: transport (no SNCF in corpus)
+x03,no_answer,How much is a Vélib bike subscription in Paris for students?,,off-topic: transport
+x04,no_answer,How do I book a doctor's appointment on Doctolib?,,near-miss: health (no Doctolib in corpus)
+x05,no_answer,Which student mutuelle is the cheapest in France?,,near-miss: F675 mentions student mutuelles but compares none
+x06,no_answer,Can I bring my cat to France on a student visa?,,near-miss: visa (no pets in corpus)
+x07,no_answer,Can international students vote in French municipal elections?,,near-miss: residence (no voting in corpus)
+x08,no_answer,Which online bank lets me open an account without a French address?,,near-miss: F2413 lists the documents but names no bank
+x09,no_answer,Can I pay my rent with PayPal?,,near-miss: housing + payment
+x10,no_answer,How much does car insurance cost for a young driver in France?,,near-miss: F1459 covers foreign licences not insurance
+x11,no_answer,How do I avoid scams when renting a flat on Leboncoin?,,near-miss: housing (no rental-scam guide)
+x12,no_answer,What is the average rent for a studio in Lyon?,,near-miss: F31912 gives one CROUS example rent but nothing on Lyon
+x13,no_answer,How do I renew my home country's passport while I'm in France?,,near-miss: passports are mentioned in 18 guides but never renewal
+x14,no_answer,Where can I take the TOEFL exam in Paris?,,off-topic: exams
+x15,no_answer,How do I claim compensation for lost luggage at Charles de Gaulle airport?,,off-topic: travel (airports only appear for border checks)
+x16,no_answer,What are the opening hours of my university gym?,,off-topic: local practical info
+x17,no_answer,How do I apply for the Eiffel Excellence scholarship?,,near-miss: F38579 lists student aid but not Eiffel
+x18,no_answer,Can I get my flight refunded if my visa is refused?,,near-miss: visa + travel (no airline refunds in corpus)
+x19,no_answer,Do I need a B2 level in French to get a student visa?,,near-miss: visa (no language-level requirement in corpus)
+x20,no_answer,How do I get my car back from the pound in Paris?,,off-topic: car impound
