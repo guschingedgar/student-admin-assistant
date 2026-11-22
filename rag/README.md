@@ -65,23 +65,25 @@ Mislabelled dev question: x01 ("meal at a CROUS restaurant") was written as no-a
 ### Test set (20 questions, run once)
 | Metric | Score |
 |---|---|
-| Answer correct (graded by hand) | **6/15** (+ 2 partial) |
-| Citation correct | **7/15** |
+| Answer correct (graded by hand, checked against the guide text) | **6/15** (+ 4 partial) |
+| Citation correct | **7/15** (8/15 if F20314 is accepted for q11, see below) |
 | Answerable questions wrongly refused | 4/15 |
 | Correct refusals | **3/5** |
 
-Every failure, with its cause (details in `results/test_results.csv`, column `failure_notes`):
+Every failure, with its cause (details in `results/test_results.csv`, column `failure_notes`; each answer was checked against the guide text):
 | Cause | Questions |
 |---|---|
 | Gate 1 threshold slightly too high: right guide retrieved, score just under 0.063 | q04 (0.059), q05 (0.045) |
-| Retrieval: wrong passages or wrong guide (English "guarantor" vs French "garant / Visale"; GP fee table not retrieved; deposit-delay passages missed) | q08, q11, q06 |
-| Generation: wrong statement despite the right guide (mistranslated "zone tendue", invented driving-licence rule) | q07, q15, q03 (partial) |
-| Our gate 3 bug: the model copied the guide's update date from the passage header, which gate 3 does not see | q10 (the answer itself was right) |
-| Model says it cannot answer without the `NOT_IN_DOCS` marker, shown as an answer | q06 |
-| Citation of the top passage points to another guide that also contains the rule (answer correct) | q03, q12, q14 |
-| No-answer question not refused: near-miss with related passages (naturalisation), and a score just above the threshold | n03 (invented procedure), n05 (answered "No") |
+| Retrieval: right guide not found (English "guarantor" vs French "garant / Visale") | q08 |
+| Generation, right passages in hand: said it could not answer (all 4 passages held the 1-month / 2-month rule) without the `NOT_IN_DOCS` marker, so it was shown as an answer | q06 |
+| Generation, wrong or incomplete statement despite the right guide: mistranslated "zone tendue" and wrong "no reason needed" (q07); invented "6 months" driving rule (q15); grounded figures but not the EUR 19 asked (q11); rule attributed to the mobility-programme card (q03) | q07, q15, q11, q03 (all partial) |
+| Our gate 3 bug: the model copied the guide's update date from the passage header, which gate 3 does not see | q10 (the site given was right) |
+| Citation of the top passage points to another guide (answer correct) | q12, q14 |
+| No-answer question not refused: near-miss with related passages (EU permanent residence turned into a citizenship procedure), and a score just above the threshold | n03, n05 (answered "No") |
 
-Dev questions were easier than the test: dev scores (26/29) overstate test quality (6/15 correct). The generated retrieval questions copy guide wording; the hand-written test questions do not.
+Test-set issues found while checking (to fix in `data/rag_test_set.csv` with a note, without re-running): q15's expected answer is the rule for *French* students with a foreign licence (F1459#010); for a foreign student F1459 says you can drive during your studies under conditions. q11 is also answered by F20314#005, which the test set does not list as a source.
+
+Dev questions were easier than the test: dev scores (26/29) overstate test quality (6/15 correct, 4 partial). The generated retrieval questions copy guide wording; the hand-written test questions do not.
 
 ### What we would do next
 1. Translate the question into French before retrieval (fixes "guarantor" → Visale, q08) and add the guide title and headers to what gate 3 checks (q10).
