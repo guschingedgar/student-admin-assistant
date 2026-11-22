@@ -1,0 +1,5 @@
+{
+  "embedder": "e5-base",
+  "max_chars": 600,
+  "n_chunks": 2353
+}

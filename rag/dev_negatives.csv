@@ -1,5 +1,4 @@
 id,type,question,source_ids,note
-x01,no_answer,How much does a meal cost at a CROUS university restaurant?,,near-miss: F38579 mentions meal aid but gives no price
 x02,no_answer,Is there a discount railcard for students on SNCF trains?,,off-topic: transport (no SNCF in corpus)
 x03,no_answer,How much is a Vélib bike subscription in Paris for students?,,off-topic: transport
 x04,no_answer,How do I book a doctor's appointment on Doctolib?,,near-miss: health (no Doctolib in corpus)

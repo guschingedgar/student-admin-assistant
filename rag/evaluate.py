@@ -91,7 +91,8 @@ def _failure_hint(row, res):
         return "retrieval: right guide not in the passages"
     if res["refused"]:
         return {"low_score": "gate 1: threshold too high", "llm_refused": "LLM refused despite right passage",
-                "no_citation": "LLM answered without a valid citation"}.get(res["reason"], res["reason"])
+                "no_citation": "LLM answered without a valid citation",
+                "unsupported_numbers": "gate 3: answer contained figures not in the passages"}.get(res["reason"], res["reason"])
     if not src & {c["id"] for c in res["citations"]}:
         return "citation: cites another guide"
     return ""   # retrieval and citation fine: judge the answer text by hand
@@ -118,7 +119,7 @@ def run_final_test(rag, test_csv, out_dir, overwrite=False):
             "id": r["id"], "type": r["type"], "question": r["question"], "expected_answer": r["expected_answer"],
             "source_ids": r["source_ids"], "answer": res["answer"], "refused": res["refused"], "reason": res["reason"] or "",
             "top_score": round(res["score"], 4) if res["score"] is not None else "",
-            "cited_ids": "; ".join(cited), "retrieved": "; ".join(h["chunk_id"] for h in res["hits"]),
+            "cited_ids": "; ".join(cited), "cited_by": res.get("cited_by", ""), "retrieved": "; ".join(h["chunk_id"] for h in res["hits"]),
             "refusal_correct": (res["refused"] if r["type"] == "no_answer" else ""),
             "citation_correct": (bool(src & set(cited)) if r["type"] == "answerable" else ""),
             "answer_grade": "",          # FILL BY HAND for answerable rows: correct / partial / wrong

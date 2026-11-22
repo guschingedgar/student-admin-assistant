@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from chunking import chunk_corpus, load_corpus, sections_with_paths          # noqa: E402
 from evaluate import (choose_threshold, load_dev_sets, retrieval_metrics,     # noqa: E402
                       retrieval_report, run_final_test, summarize)
-from pipeline import NOT_IN_DOCS, RAG, RAGConfig, build_index, parse_citations  # noqa: E402
+from pipeline import (NOT_IN_DOCS, RAG, RAGConfig, build_index, parse_citations,  # noqa: E402
+                      strip_unknown_links, unsupported_numbers)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -43,8 +44,10 @@ class FakeLLM:
     def __call__(self, system, user):
         self.calls += 1
         first = user.split("[", 1)[1].split("]", 1)[0]
-        return {"cite": f"Answer from the guide [{first}].", "refuse": NOT_IN_DOCS,
-                "nocite": "An answer with no citation.", "bad": "Wrong citation [F99999]."}[self.mode]
+        return {"cite": f"Answer from the guide.\nSOURCE: {first}", "refuse": NOT_IN_DOCS,
+                "nocite": "An answer with no citation.", "bad": "Wrong citation [F99999].",
+                "invented": "A meal costs 1 euro. SOURCE: " + first,
+                "late_refusal": "Each tenant must be insured, see [site](https://www.fake.com). SOURCE: " + first + "\n\n" + NOT_IN_DOCS}[self.mode]
 
 
 def test_chunker():
@@ -71,12 +74,35 @@ def test_gates(chunks):
     assert not r["refused"] and r["citations"] and r["citations"][0]["url"].startswith("https://")
     r = RAG(idx, HashEmbedder(), RAGConfig(threshold=1.01), llm=llm).answer(q)
     assert r["refused"] and r["reason"] == "low_score" and llm.calls == 1, "gate 1 must not call the LLM"
-    for mode, reason in [("refuse", "llm_refused"), ("nocite", "no_citation"), ("bad", "no_citation")]:
+    r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("cite")).answer(q)
+    assert "SOURCE" not in r["answer"] and r["model_cited"], r["answer"]
+    r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("refuse")).answer(q)
+    assert r["refused"] and r["reason"] == "llm_refused"
+    for mode in ("nocite", "bad", "cite"):   # default: always cite the top passage's guide
         r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM(mode)).answer(q)
-        assert r["refused"] and r["reason"] == reason, (mode, r["reason"])
+        assert not r["refused"] and r["cited_by"] == "retrieval" and r["citations"][0]["id"] == r["hits"][0]["fiche_id"]
+        assert "F99999" not in r["answer"]
+    for mode in ("nocite", "bad"):   # cite="model": fall back to the top passage, or refuse if citations are required
+        r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, cite="model"), llm=FakeLLM(mode)).answer(q)
+        assert not r["refused"] and r["cited_by"] == "retrieval"
+        r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, cite="model", require_citation=True), llm=FakeLLM(mode)).answer(q)
+        assert r["refused"] and r["reason"] == "no_citation"
+    r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, cite="model"), llm=FakeLLM("cite")).answer(q)
+    assert r["cited_by"] == "model"
+    r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("late_refusal")).answer(q)
+    assert not r["refused"] and NOT_IN_DOCS not in r["answer"] and "fake.com" not in r["answer"] and "see site" in r["answer"], r["answer"]
+    r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("invented")).answer(q)
+    assert r["refused"] and r["reason"] == "unsupported_numbers" and r["unsupported"] == ["1"], r
     assert RAG(idx, HashEmbedder(), RAGConfig(), llm=llm).answer("  ")["reason"] == "empty_question"
     cited, text = parse_citations("A [F1] B [F2231] C [F2231]", [{"chunk": {"fiche_id": "F2231"}}])
     assert cited == ["F2231"] and "[F1]" not in text
+    cited, text = parse_citations("It is 3 months.\nSOURCE: <F2231>", [{"chunk": {"fiche_id": "F2231"}}])
+    assert cited == ["F2231"] and text == "It is 3 months.", text
+    ctx = [{"chunk": {"text": "Secteur 1 | 30 € | 19 € ; 964 heures ; 4,50 € par heure ; 1 mois"}}]
+    assert unsupported_numbers("You get €19 back for a €30 visit, max 964 hours, €4.50 an hour.", ctx) == []
+    assert unsupported_numbers("It costs 1 euro and 1,250 hours.", ctx) == ["1", "1.250"]
+    assert unsupported_numbers("A meal costs 1 euro.", [{"chunk": {"text": "le repas à 1\u202f€ est disponible"}}]) == []
+    assert strip_unknown_links("Go to www.made-up.fr now", [{"chunk": {"text": "x"}}]) == "Go to now"
     print("gates ok")
     return idx
 
@@ -84,7 +110,7 @@ def test_gates(chunks):
 def test_eval(idx):
     rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("cite"))
     dev = load_dev_sets(DATA, os.path.dirname(__file__))
-    assert len(dev["hand_pos"]) == 7 and len(dev["neg"]) == 23 and len(dev["gen_pos"]) > 250
+    assert len(dev["hand_pos"]) == 7 and len(dev["neg"]) == 22 and len(dev["gen_pos"]) > 250
     m = retrieval_metrics(retrieval_report(rag, dev["hand_pos"]))
     t, rows = choose_threshold([0.8, 0.7, 0.6], [0.3, 0.65])
     assert t == 0.7 and rows

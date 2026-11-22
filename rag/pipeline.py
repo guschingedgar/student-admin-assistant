@@ -23,15 +23,15 @@ REFUSAL_TEXT = ("I can't find this in the official Service-Public guides I use, 
                 "You can check service-public.gouv.fr or ask your school's international office.")
 NOT_IN_DOCS = "NOT_IN_DOCS"
 
-SYSTEM_PROMPT = f"""You help international students in France with administrative procedures.
-You are given passages from official French government guides (Service-Public.gouv.fr). The passages are in French.
-Rules:
-- Answer in English, using ONLY the passages. Never use outside knowledge.
-- Keep the official French term in brackets the first time you use it, e.g. residence permit (titre de séjour).
-- After each sentence, cite the guide ID in square brackets, e.g. [F2231].
-- Each passage starts with the situation it applies to. Use the situation that matches the question. If the answer depends on the situation, say so briefly.
-- If the passages do not contain the answer, reply exactly: {NOT_IN_DOCS}
-- At most 4 sentences."""
+SYSTEM_PROMPT = ("You help international students in France with administrative procedures. "
+                 "You answer ONLY from the passages you are given (official French government guides, written in French). "
+                 "Never use outside knowledge. Never add websites, links, names or figures that are not in the passages.")
+
+# Put at the END of the user message: a 1.5B model follows instructions there much better (dev run, 22 Nov).
+ANSWER_INSTRUCTIONS = (
+    "\n\nAnswer the question in English (translate from the French passages), in at most 3 sentences, using only the passages above. "
+    "Keep official French terms in brackets. Then write a last line: SOURCE: <ID>, where <ID> is the guide ID shown in square brackets "
+    f"before the passage you used. If the passages do not answer the question, write only: {NOT_IN_DOCS}")
 
 
 @dataclass
@@ -44,7 +44,11 @@ class RAGConfig:
     threshold: float = 0.0              # gate 1; CHOOSE IT ON DEV DATA (evaluate.choose_threshold)
     llm_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
     max_new_tokens: int = 220
-    require_citation: bool = True       # gate 2: an answer that cites no retrieved guide counts as a refusal
+    cite: str = "top_passage"           # "top_passage": cite the guide of the best re-scored passage (dev run: the 1.5B
+                                        # model's own SOURCE line was missing or pointed to the wrong guide too often).
+                                        # "model": use the guide the model names, falling back to the top passage.
+    require_citation: bool = False      # only with cite="model": refuse when the model names no retrieved guide
+    check_numbers: bool = True          # gate 3: amounts and multi-digit numbers in the answer must appear in the passages
 
     def to_json(self, path):
         with open(path, "w") as f:
@@ -207,7 +211,7 @@ class RAG:
             situation = c["path"][len(c["title"]):].lstrip(" >") or "(general)"
             blocks.append(f"[{c['fiche_id']}] {c['title']} (updated {c['last_modified']})\n"
                           f"Situation: {situation}\n{c['body']}")
-        return "Passages:\n\n" + "\n\n".join(blocks) + f"\n\nQuestion: {question}"
+        return "Passages:\n\n" + "\n\n".join(blocks) + f"\n\nQuestion: {question}" + ANSWER_INSTRUCTIONS
 
     def _refusal(self, question, reason, hits, raw=None):
         return {"question": question, "answer": REFUSAL_TEXT, "refused": True, "reason": reason,
@@ -225,16 +229,32 @@ class RAG:
         if self.llm is None:
             raise ValueError("No LLM loaded (use retrieve() for retrieval-only experiments)")
         raw = self.llm(SYSTEM_PROMPT, self.build_prompt(question, hits))
-        # gate 2: the model says the passages don't answer, or it cites nothing we gave it
-        if NOT_IN_DOCS in raw.upper().replace(" ", "_"):
-            return self._refusal(question, "llm_refused", hits, raw)
+        # gate 2: the model says the passages don't answer. It sometimes appends NOT_IN_DOCS after a real
+        # answer (dev run): that counts as an answer and the marker is dropped.
         cited, text = parse_citations(raw, hits)
-        if self.cfg.require_citation and not cited:
-            return self._refusal(question, "no_citation", hits, raw)
+        text = re.sub(r"\s*" + NOT_IN_DOCS + r"\.?", " ", text, flags=re.I).strip()
+        if NOT_IN_DOCS in raw.upper().replace(" ", "_") and len(text) < 40:
+            return self._refusal(question, "llm_refused", hits, raw)
+        text = strip_unknown_links(text, hits)
+        model_cited, top = cited, hits[0]["chunk"]["fiche_id"]
+        if self.cfg.cite == "model":
+            if not cited and self.cfg.require_citation:
+                return self._refusal(question, "no_citation", hits, raw)
+            cited, cited_by = (cited, "model") if cited else ([top], "retrieval")
+        else:
+            cited, cited_by = [top], "retrieval"
+        # gate 3: figures the passages do not contain are probably invented
+        if self.cfg.check_numbers:
+            missing = unsupported_numbers(text, hits)
+            if missing:
+                r = self._refusal(question, "unsupported_numbers", hits, raw)
+                r["unsupported"] = missing
+                return r
         by_id = {h["chunk"]["fiche_id"]: h["chunk"] for h in hits}
         citations = [{"id": i, "title": by_id[i]["title"], "url": by_id[i]["url"],
                       "last_modified": by_id[i]["last_modified"]} for i in cited]
-        return {"question": question, "answer": text, "refused": False, "reason": None,
+        return {"question": question, "answer": text, "refused": False, "reason": None, "cited_by": cited_by,
+                "model_cited": model_cited,
                 "score": hits[0]["score"], "citations": citations, "hits": _hit_summary(hits), "raw_llm": raw}
 
 
@@ -246,8 +266,44 @@ def parse_citations(raw, hits):
     for fid in re.findall(r"\b(F\d+)\b", raw):
         if fid in allowed and fid not in cited:
             cited.append(fid)
-    text = re.sub(r"\[\s*(F\d+)\s*\]", lambda m: m.group(0) if m.group(1) in allowed else "", raw)
+    text = re.sub(r"(?im)^\W*SOURCES?\s*:.*$", "", raw)                     # the SOURCE line is shown as citations instead
+    text = re.sub(r"(?i)\s*SOURCES?\s*:\s*[\[<(]?F\d+[\]>)]?\.?\s*$", "", text)  # ... also when it ends the last sentence
+    text = re.sub(r"[\[<(]\s*(F\d+)\s*[\]>)]", lambda m: m.group(0) if m.group(1) in allowed else "", text)
     return cited, re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+def strip_unknown_links(text, hits):
+    """Keep link text, drop URLs and domain names that none of the passages contain (the model invents them)."""
+    context = " ".join(h["chunk"]["text"] for h in hits).lower()
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)",
+                  lambda m: m.group(0) if m.group(2).lower() in context else m.group(1), text)
+    text = re.sub(r"\s*\(?(?:https?://|www\.)[^\s)]+\)?",
+                  lambda m: m.group(0) if m.group(0).strip(" ()").lower() in context else "", text)
+    return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+_AMOUNT = re.compile(r"(?:€\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*(?:€|euros?\b|EUR\b))", re.I)
+
+
+def _norm(n):
+    n = n.replace(",", ".")
+    return n[:-3] if n.endswith(".00") else n
+
+
+def unsupported_numbers(answer, hits):
+    """Figures in the answer that none of the passages contain: amounts (any size, must match an amount in the
+    passages) and other numbers with 3+ digits or decimals. A cheap check against invented figures; small
+    integers ("2 months") are too common to test this way."""
+    context = " ".join(h["chunk"]["text"] for h in hits).replace("\u202f", " ").replace("\xa0", " ")
+    ctx_nums = {_norm(n) for n in _NUM.findall(context)} | {_norm(n.replace(".", "")) for n in _NUM.findall(context)}
+    ctx_amounts = {_norm(a or b) for a, b in _AMOUNT.findall(context)}
+    answer = re.sub(r"\bF\d+\b", "", answer)                                    # guide IDs are not figures
+    amounts = {_norm(a or b) for a, b in _AMOUNT.findall(answer)}
+    others = {_norm(n) for n in _NUM.findall(answer)
+              if len(n.replace(",", "").replace(".", "")) >= 3 or re.search(r"[.,]\d", n)} - amounts
+    missing = {a for a in amounts if a not in ctx_amounts} | {n for n in others if n not in ctx_nums}
+    return sorted(missing)
 
 
 def _hit_summary(hits):
