@@ -1,0 +1,67 @@
+id,expected,refused,reason,score,cited,model_cited,ok,question,answer,raw_llm
+d01,F31300,False,,0.191,F21478,F21478; F31300,False,Is home insurance mandatory for a tenant in France?,"Yes, each tenant must be insured against risks of occupation (fire, water damage, explosion). This can be done through individual insurance or by subscribing to an insurance policy jointly under all tenants' names.","Yes, each tenant must be insured against risks of occupation (fire, water damage, explosion). This can be done through individual insurance or by subscribing to an insurance policy jointly under all tenants' names.
+
+SOURCE: [F21478], [F31300]
+
+NOT_IN_DOCS"
+d02,F31912,False,,0.848,F31912,F31912,True,How do I apply for a CROUS room?,"To apply for a CROUS room, follow these steps:
+1. Be an enrolled student to qualify.
+2. Apply through the Téléservice website.
+3. Fill out your Social Student's Document (DSE) and check ""I request accommodation"" on it.
+4. Submit up to 10 wishes per city or different cities/CROUS locations.
+5. Participate in two main rounds of housing allocation from May 5th to June 29th, 2026.","To apply for a CROUS room, follow these steps:
+1. Be an enrolled student to qualify.
+2. Apply through the [Téléservice](https://www.telservice.com/) website.
+3. Fill out your [Social Student's Document (DSE)](http://www.mes-services-etudiant.fr/constituer-dossier-social-estudiant-dse.html) and check ""I request accommodation"" on it.
+4. Submit up to 10 wishes per city or different cities/CROUS locations.
+5. Participate in two main rounds of housing allocation from May 5th to June 29th, 2026.
+SOURCE: F31912"
+d03,F12006,False,,0.961,F31864,F31864,False,What is the APL?,"The APL (Aide Personnelle au Logement) is an assistance provided to individuals who rent accommodation. It is typically paid directly to the landlord by the housing authority and deducted from the tenant's rent. The amount of the APL varies depending on the local social security system (MSA, MSA [Maison Sociale Accessible], etc.). In general, it is usually paid directly to the landlord, reducing their rental income. This payment helps cover the costs associated with renting suitable accommodation for low-income households.","The APL (Aide Personnelle au Logement) is an assistance provided to individuals who rent accommodation. It is typically paid directly to the landlord by the housing authority and deducted from the tenant's rent. The amount of the APL varies depending on the local social security system (MSA, MSA [Maison Sociale Accessible], etc.). In general, it is usually paid directly to the landlord, reducing their rental income. This payment helps cover the costs associated with renting suitable accommodation for low-income households. 
+
+SOURCE: F31864"
+d04,F2413,False,,0.963,F2413,F2413,True,How do I open a bank account in France and what ID do I need?,"To open a bank account in France, you must present an official identity document within its validity period, including a photo:
+- National Identity Card
+- Passport
+- EU Residence Permit
+- Other residence permit.
+If opening an online account, the bank can use a certified service platform to verify your documents and confirm your identity. It may also require a first payment from or into another account opened under your name.","To open a bank account in France, you must present an official identity document within its validity period, including a photo:
+- National Identity Card
+- Passport
+- EU Residence Permit
+- Other residence permit.
+If opening an online account, the bank can use a certified service platform to verify your documents and confirm your identity. It may also require a first payment from or into another account opened under your name.
+
+SOURCE: [F2413]
+
+NOT_IN_DOCS"
+d05,F163,False,,0.989,F163,F163,True,How do I declare a médecin traitant?,"To declare a médecin traitant, you can either fill out and sign a form provided by your chosen doctor online, or send it via regular mail to your health insurance office. This process requires your Vital card. Alternatively, if you choose to have your doctor handle the declaration online, no additional forms need to be filled out or mailed.","To declare a médecin traitant, you can either fill out and sign a form provided by your chosen doctor online, or send it via regular mail to your health insurance office. This process requires your Vital card. Alternatively, if you choose to have your doctor handle the declaration online, no additional forms need to be filled out or mailed.
+
+SOURCE: [F163]
+
+NOT_IN_DOCS"
+d06,F21032,False,,0.921,F21032,F21032,True,"I lost my residence card, what should I do?","Pour perdre votre carte de résidence, vous devez informer les autorités policières locales du pays où vous étiez et à l'ambassade ou au consulat français correspondant. Vous devrez également obtenir un visa de retour auprès de l'ambassade ou du consulat français. Une fois votre visa reçu, vous pouvez demander un duplicata de votre carte de résidence via internet. Cela invalidera immédiatement votre carte originale. Si vous trouvez votre carte de résidence plus tard, vous devrez la récupérer physiquement.","Pour perdre votre carte de résidence, vous devez informer les autorités policières locales du pays où vous étiez et à l'ambassade ou au consulat français correspondant. Vous devrez également obtenir un visa de retour auprès de l'ambassade ou du consulat français. Une fois votre visa reçu, vous pouvez demander un duplicata de votre carte de résidence via internet. Cela invalidera immédiatement votre carte originale. Si vous trouvez votre carte de résidence plus tard, vous devrez la récupérer physiquement. Source: [F21032]"
+d07,F2713,False,,0.952,F2713,F2713,True,Can a non-EU student do an apprenticeship?,"Yes, under certain conditions, a non-European student can conclude an apprenticeship contract in France. To sign such a contract, the student must have been in France for more than one year. Additionally, when signing an apprenticeship contract, the student needs to hold either a student residence permit or a student residence card. The source of information is [F2713].","Yes, under certain conditions, a non-European student can conclude an apprenticeship contract in France. To sign such a contract, the student must have been in France for more than one year. Additionally, when signing an apprenticeship contract, the student needs to hold either a student residence permit or a student residence card. The source of information is [F2713]."
+d08,REFUSE,True,low_score,0.0,,,True,What is the best mobile phone plan for students in France?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+d09,REFUSE,True,low_score,0.001,,,True,How do I get a library card at the Bibliothèque nationale de France?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+d10,REFUSE,True,low_score,0.0,,,True,What are the income tax rates in Italy?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x02,REFUSE,True,low_score,0.001,,,True,Is there a discount railcard for students on SNCF trains?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x03,REFUSE,True,low_score,0.001,,,True,How much is a Vélib bike subscription in Paris for students?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x04,REFUSE,True,low_score,0.001,,,True,How do I book a doctor's appointment on Doctolib?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x05,REFUSE,True,low_score,0.031,,,True,Which student mutuelle is the cheapest in France?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x06,REFUSE,True,low_score,0.001,,,True,Can I bring my cat to France on a student visa?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x07,REFUSE,True,low_score,0.0,,,True,Can international students vote in French municipal elections?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x08,REFUSE,False,,0.291,F2417,F2417,False,Which online bank lets me open an account without a French address?,"The passage [F2417] mentions that if a bank refuses to open a bank account and the person has no deposit accounts in France, they can contact the Bank of France for the procedure of the right to a bank account. The Bank of France then designates another nearby bank which should open a basic banking service account for them. This process does not require a French address; it allows individuals who are foreign nationals living legally on French territory to open a bank account.","The passage [F2417] mentions that if a bank refuses to open a bank account and the person has no deposit accounts in France, they can contact the Bank of France for the procedure of the right to a bank account. The Bank of France then designates another nearby bank which should open a basic banking service account for them. This process does not require a French address; it allows individuals who are foreign nationals living legally on French territory to open a bank account.
+
+SOURCE: F2417"
+x09,REFUSE,True,low_score,0.0,,,True,Can I pay my rent with PayPal?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x10,REFUSE,True,low_score,0.0,,,True,How much does car insurance cost for a young driver in France?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x11,REFUSE,True,low_score,0.0,,,True,How do I avoid scams when renting a flat on Leboncoin?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x12,REFUSE,True,low_score,0.008,,,True,What is the average rent for a studio in Lyon?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x13,REFUSE,True,low_score,0.034,,,True,How do I renew my home country's passport while I'm in France?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x14,REFUSE,True,low_score,0.0,,,True,Where can I take the TOEFL exam in Paris?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x15,REFUSE,True,low_score,0.0,,,True,How do I claim compensation for lost luggage at Charles de Gaulle airport?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x16,REFUSE,True,low_score,0.0,,,True,What are the opening hours of my university gym?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x17,REFUSE,True,low_score,0.0,,,True,How do I apply for the Eiffel Excellence scholarship?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x18,REFUSE,True,low_score,0.059,,,True,Can I get my flight refunded if my visa is refused?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x19,REFUSE,True,low_score,0.007,,,True,Do I need a B2 level in French to get a student visa?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",
+x20,REFUSE,True,low_score,0.0,,,True,How do I get my car back from the pound in Paris?,"I can't find this in the official Service-Public guides I use, so I won't guess. You can check service-public.gouv.fr or ask your school's international office.",

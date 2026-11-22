@@ -1,0 +1,13 @@
+{
+  "embedder": "e5-base",
+  "max_chars": 600,
+  "k_retrieve": 20,
+  "k_context": 4,
+  "use_reranker": true,
+  "threshold": 0.063,
+  "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "max_new_tokens": 220,
+  "cite": "top_passage",
+  "require_citation": false,
+  "check_numbers": true
+}
