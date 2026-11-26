@@ -1,4 +1,5 @@
 """Student Admin Assistant. Run from the repo root: python app/app.py"""
+import logging
 import sys
 from pathlib import Path
 
@@ -16,6 +17,9 @@ EXAMPLES = [
     "Can a non-EU student do an apprenticeship?",
     "What is the best mobile phone plan for students in France?",
 ]
+MAX_CHARS = 500  # The search model only reads the start of very long inputs.
+NOTE = ("**Check the official source.** Answers come from a small AI model and can be wrong, "
+        "even when a source is shown. Read the official page before you act.")
 
 cfg = RAGConfig.from_json(ROOT / "rag" / "config.json")
 rag = RAG(RAGIndex.load(ROOT / "rag" / "index"), Embedder(cfg.embedder), cfg,
@@ -37,14 +41,22 @@ def ask(question):
     question = (question or "").strip()
     if not question:
         return "Please type a question.", "", ""
-    result = rag.answer(question)
+    if len(question) > MAX_CHARS:
+        return f"Please shorten your question to {MAX_CHARS} characters or fewer.", "", ""
+    try:
+        result = rag.answer(question)
+        category = classify(question)
+    except Exception:
+        logging.exception("Could not answer a question")
+        return "Something went wrong. Please try again.", "", ""
     sources = "\n".join(source_link(c) for c in result["citations"])
-    return result["answer"], classify(question), sources or "No source."
+    return result["answer"], category, sources or "No source."
 
 
 with gr.Blocks(title="Student Admin Assistant") as demo:
     gr.Markdown("# Student Admin Assistant\n"
                 "Ask a question in English about French admin procedures for international students.")
+    gr.Markdown(NOTE)
     question = gr.Textbox(label="Your question")
     button = gr.Button("Ask", variant="primary")
     answer = gr.Textbox(label="Answer", lines=6, interactive=False)
