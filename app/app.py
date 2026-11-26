@@ -1,0 +1,58 @@
+"""Student Admin Assistant. Run from the repo root: python app/app.py"""
+import sys
+from pathlib import Path
+
+import torch  # noqa: F401  Keep before FAISS loads, otherwise Python segfaults on Mac.
+import gradio as gr
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "rag"))
+from pipeline import RAG, RAGConfig, RAGIndex, Embedder, Reranker, HFChatLLM  # noqa: E402
+
+# Practice (dev) questions, never test set questions. The last one should be refused.
+EXAMPLES = [
+    "How do I open a bank account in France and what ID do I need?",
+    "How do I declare a médecin traitant?",
+    "Can a non-EU student do an apprenticeship?",
+    "What is the best mobile phone plan for students in France?",
+]
+
+cfg = RAGConfig.from_json(ROOT / "rag" / "config.json")
+rag = RAG(RAGIndex.load(ROOT / "rag" / "index"), Embedder(cfg.embedder), cfg,
+          reranker=Reranker() if cfg.use_reranker else None,
+          llm=HFChatLLM(cfg.llm_model, max_new_tokens=cfg.max_new_tokens))
+
+
+def classify(question):
+    return "Unclear"  # Placeholder until the fine-tuned classifier is plugged in.
+
+
+def source_link(c):
+    updated = f", updated {c['last_modified']}" if c["last_modified"] else ""
+    return f"- Service-Public.gouv.fr / DILA — [{c['title']} ({c['id']}{updated})]({c['url']})"
+
+
+def ask(question):
+    """Returns answer, category, sources."""
+    question = (question or "").strip()
+    if not question:
+        return "Please type a question.", "", ""
+    result = rag.answer(question)
+    sources = "\n".join(source_link(c) for c in result["citations"])
+    return result["answer"], classify(question), sources or "No source."
+
+
+with gr.Blocks(title="Student Admin Assistant") as demo:
+    gr.Markdown("# Student Admin Assistant\n"
+                "Ask a question in English about French admin procedures for international students.")
+    question = gr.Textbox(label="Your question")
+    button = gr.Button("Ask", variant="primary")
+    answer = gr.Textbox(label="Answer", lines=6, interactive=False)
+    category = gr.Textbox(label="Category", interactive=False)
+    gr.Markdown("**Sources**")
+    sources = gr.Markdown()
+    gr.Examples(EXAMPLES, inputs=question)
+    gr.on([button.click, question.submit], ask, inputs=question, outputs=[answer, category, sources])
+
+if __name__ == "__main__":
+    demo.launch()
