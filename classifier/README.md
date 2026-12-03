@@ -35,7 +35,7 @@ The model is DistilBERT fine-tuned on 245 labelled questions. The 57 validation 
 | Frozen DistilBERT embeddings | 0.508 / 0.459 | 0.547 / 0.450 |
 | Fine-tuned DistilBERT | **0.623 / 0.561** | **0.884 / 0.828** |
 
-On all 139 real questions, the fine-tuned classifier achieved 0.727 accuracy and 0.708 seven-category macro-F1. It rejected 21/44 off-topic questions and incorrectly rejected 11/95 in-scope questions. Individual predictions are in `results/`.
+On the guide-held-out test set, fine-tuning improved macro-F1 from 0.459 for frozen DistilBERT to 0.561. On 95 real in-scope questions, it reached 0.828 macro-F1. With the development-selected `Unclear` threshold, it achieved 0.727 accuracy and 0.708 seven-category macro-F1 across all 139 real questions. It correctly rejected 21/44 off-topic questions and incorrectly rejected 11/95 in-scope questions.
 
 ## Files
 
