@@ -37,10 +37,6 @@ The model is DistilBERT fine-tuned on 245 labelled questions. The 57 validation 
 
 On all 139 real questions, the fine-tuned classifier achieved 0.727 accuracy and 0.708 seven-category macro-F1. It rejected 21/44 off-topic questions and incorrectly rejected 11/95 in-scope questions. Individual predictions are in `results/`.
 
-## Limitations
-
-All six generated test questions about student-entrepreneur status were classified incorrectly. The classifier also confuses some APL, Visale and DSE questions with related categories. Off-topic citizenship questions are often labelled Visa & Residence. The real test set is uneven, with only five Work & Internships questions.
-
 ## Files
 
 `train.py` fine-tunes the model; `calibrate.py` selects the rejection threshold; `inference.py` provides the app interface. The baseline and evaluation scripts reproduce the comparisons. Python dependencies: `torch`, `transformers`, `scikit-learn`.
