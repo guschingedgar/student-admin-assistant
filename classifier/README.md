@@ -4,6 +4,11 @@ This module labels English questions about French student administration with on
 
 ## Use in the app
 
+Hugging Face model ID: `adembennjima/student-admin-assistant-classifier`
+
+In the Space, set `CLASSIFIER_MODEL_ID=adembennjima/student-admin-assistant-classifier`.
+Then call `from classifier.inference import classify`.
+
 From the repository root:
 
 ```python
