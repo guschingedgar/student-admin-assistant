@@ -1,0 +1,62 @@
+question,expected,raw_prediction,confidence,prediction
+What is a récépissé for a residence permit application?,Visa & Residence,Visa & Residence,0.8377,Visa & Residence
+How long is a receipt of residence permit application valid?,Visa & Residence,Visa & Residence,0.8564,Visa & Residence
+Can I work while I only have a récépissé?,Visa & Residence,Work & Internships,0.634,Work & Internships
+How do I renew my récépissé if the prefecture has not decided yet?,Visa & Residence,Health,0.2744,Unclear
+Can I travel outside France with a récépissé?,Visa & Residence,Visa & Residence,0.5539,Visa & Residence
+What proof of address do I need for my residence permit application?,Visa & Residence,Visa & Residence,0.8733,Visa & Residence
+"I live with a friend, how do I prove my address for my titre de séjour?",Visa & Residence,Visa & Residence,0.738,Visa & Residence
+"I'm staying in a hotel, what address proof can I give the prefecture?",Visa & Residence,Housing,0.5681,Housing
+"I have a problem with the prefecture on my residence permit application, what are my options?",Visa & Residence,Visa & Residence,0.8793,Visa & Residence
+Who can I contact if the prefecture does not answer my titre de séjour request?,Visa & Residence,Visa & Residence,0.8079,Visa & Residence
+Is an internship agreement (convention de stage) mandatory?,Work & Internships,Work & Internships,0.8528,Work & Internships
+What is the maximum length of an internship in France?,Work & Internships,Work & Internships,0.8513,Work & Internships
+Is my internship paid in France?,Work & Internships,Work & Internships,0.8498,Work & Internships
+Do interns get days off?,Work & Internships,Work & Internships,0.7807,Work & Internships
+Does the company have to reimburse my public transport as an intern?,Work & Internships,Work & Internships,0.8037,Work & Internships
+what tasks can an intern not be asked to do,Work & Internships,Work & Internships,0.8253,Work & Internships
+Can I do two internships in a row at the same company?,Work & Internships,Work & Internships,0.8317,Work & Internships
+Is there a waiting period between two interns on the same position?,Work & Internships,Work & Internships,0.7902,Work & Internships
+What happens if my internship is interrupted?,Work & Internships,Work & Internships,0.8276,Work & Internships
+Do interns have the same rights as employees for lunch and canteen?,Work & Internships,Work & Internships,0.5205,Work & Internships
+What is the APL and who can get it?,Housing,Housing,0.5594,Housing
+How is the APL amount calculated?,Housing,Money & Banking,0.5267,Money & Banking
+How long does the CAF take to process an APL request?,Housing,Housing,0.4276,Unclear
+Is the APL paid to me or to my landlord?,Housing,Housing,0.904,Housing
+"My APL request was rejected, can I contest it?",Housing,Housing,0.3168,Unclear
+Do I have to tell the CAF if my rent changes?,Housing,Housing,0.9095,Housing
+When is the APL paid each month?,Housing,Money & Banking,0.4734,Money & Banking
+What is the Visale guarantee?,Housing,Visa & Residence,0.8232,Visa & Residence
+"I don't have a French guarantor, can Visale act as my guarantor?",Housing,Visa & Residence,0.4482,Unclear
+How do I apply for the Visale guarantee as a student?,Housing,Visa & Residence,0.8367,Visa & Residence
+Is Visale free for students under 30?,Housing,Visa & Residence,0.8004,Visa & Residence
+what unpaid rent does visale cover,Housing,Housing,0.8696,Housing
+Is home insurance mandatory for tenants in France?,Housing,Housing,0.8417,Housing
+When must I give my landlord the home insurance certificate?,Housing,Housing,0.8984,Housing
+What happens if I don't insure my rented flat?,Housing,Housing,0.9101,Housing
+What document proves I am legally in France for social security?,Health,Health,0.8162,Health
+Do I need a residence permit to get French social security as a non-European?,Health,Health,0.8124,Health
+"Ameli asks me for a proof of legal residence, which documents are accepted?",Health,Visa & Residence,0.7411,Visa & Residence
+How do I get a Carte Vitale?,Health,Health,0.5764,Health
+"I just arrived in France, when will I get my first Carte Vitale?",Health,Health,0.5611,Health
+"I lost my Carte Vitale, what do I do?",Health,Health,0.6118,Health
+Is there a digital version of the Carte Vitale?,Health,Money & Banking,0.4212,Unclear
+What is the Carte Vitale used for?,Health,Money & Banking,0.3877,Unclear
+how often should i update my carte vitale,Health,Health,0.6606,Health
+"My name is misspelled on my Carte Vitale, how do I fix it?",Health,Health,0.5956,Health
+"I got a suspicious email about my Carte Vitale, is it a scam?",Health,Money & Banking,0.549,Money & Banking
+What is a bank account agreement (convention de compte)?,Money & Banking,Money & Banking,0.7499,Money & Banking
+Can my bank change the account fees without telling me?,Money & Banking,Money & Banking,0.7474,Money & Banking
+How do I terminate my bank account agreement?,Money & Banking,Money & Banking,0.7537,Money & Banking
+Can I contest a fee written in my convention de compte?,Money & Banking,Money & Banking,0.7256,Money & Banking
+What is the Dossier Social Étudiant?,Money & Banking,Money & Banking,0.4306,Unclear
+What documents do I attach to my DSE as a foreign student?,Money & Banking,Studies & Daily Life,0.3579,Unclear
+How do I know if my DSE was validated?,Money & Banking,Health,0.7888,Health
+when should i submit my DSE for a scholarship,Money & Banking,Studies & Daily Life,0.5845,Studies & Daily Life
+Can I ask for a scholarship and a CROUS room in the same DSE?,Money & Banking,Housing,0.5627,Housing
+What is the student-entrepreneur status?,Studies & Daily Life,Money & Banking,0.6349,Money & Banking
+How do I apply for the SNEE status?,Studies & Daily Life,Health,0.6873,Health
+What are the benefits of being a student-entrepreneur?,Studies & Daily Life,Money & Banking,0.619,Money & Banking
+How long does the student entrepreneur status last?,Studies & Daily Life,Money & Banking,0.6328,Money & Banking
+Who can apply to be a student-entrepreneur?,Studies & Daily Life,Money & Banking,0.4634,Money & Banking
+What is a Pépite in the student entrepreneur programme?,Studies & Daily Life,Money & Banking,0.6317,Money & Banking

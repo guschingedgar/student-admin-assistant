@@ -1,0 +1,58 @@
+question,expected,predicted,raw
+Does a non-European need a visa to come to France?,Visa & Residence,Studies & Daily Life,F
+How can I check if my nationality needs a visa for France?,Visa & Residence,Studies & Daily Life,F
+is a visa required for me if I'm only coming for 3 weeks,Visa & Residence,Visa & Residence,A
+"I applied online for my residence card and got an attestation, what is it?",Visa & Residence,Visa & Residence,A
+Can I work with an attestation de dépôt de demande de carte de séjour?,Visa & Residence,Housing,C
+How long is the online application attestation for a residence card valid?,Visa & Residence,Studies & Daily Life,F
+"I'm Italian and studying in France, do I need a residence card?",Visa & Residence,Visa & Residence,A
+Can a European student ask for a residence card even if it is not mandatory?,Visa & Residence,Visa & Residence,A
+How much does a residence card cost for an EU student?,Visa & Residence,Studies & Daily Life,F
+How long is a residence card valid for a European student?,Visa & Residence,Visa & Residence,A
+"I'm a European student, can I work in France without a permit?",Work & Internships,Visa & Residence,A
+How many hours can an EU student work per year while studying in France?,Work & Internships,Studies & Daily Life,F
+What happens if a European student works more than 964 hours a year?,Work & Internships,Studies & Daily Life,F
+"I'm Belgian, do I need a work permit for a summer job in France?",Work & Internships,Work & Internships,B
+What is the Loca-Pass advance for the deposit?,Housing,Studies & Daily Life,F
+Can a student get help to pay the security deposit?,Housing,Visa & Residence,A
+When do I have to pay back the Loca-Pass advance?,Housing,Visa & Residence,A
+"In a flatshare, can one person take the home insurance for everyone?",Housing,Studies & Daily Life,F
+Who is responsible if there's water damage in our colocation?,Housing,Studies & Daily Life,F
+Can my landlord require a guarantor?,Housing,Visa & Residence,A
+Who can be my guarantor for a rental?,Housing,Housing,C
+What is the difference between a simple and a joint guarantor?,Housing,Visa & Residence,A
+When does my guarantor's commitment end?,Housing,Visa & Residence,A
+"My parents live abroad, can they still be my guarantor?",Housing,Visa & Residence,A
+How does health insurance work for a foreigner who moves to France?,Health,Studies & Daily Life,F
+"My country has a social security agreement with France, does it change anything?",Health,Studies & Daily Life,F
+"I have an S1 form, how do I use it in France?",Health,Studies & Daily Life,F
+Can I use my EHIC card while studying in France for a year?,Health,Studies & Daily Life,F
+"I'm Swiss and moving to France to study, how does my health cover work?",Health,Studies & Daily Life,F
+"My country has no social security agreement with France, what happens?",Health,Studies & Daily Life,F
+How do I get a European Health Insurance Card from France?,Health,Studies & Daily Life,F
+Can I use my French EHIC during a trip to Spain?,Health,Studies & Daily Life,F
+How long is the CEAM valid?,Health,Studies & Daily Life,F
+"I'm non-European but insured in France, can I use the CEAM in Italy?",Health,Studies & Daily Life,F
+How do I renew my EHIC on Ameli?,Health,Studies & Daily Life,F
+Can a student get the prime d'activité?,Money & Banking,Studies & Daily Life,F
+"I'm a foreign student working part-time, can I get the prime d'activité?",Money & Banking,Studies & Daily Life,F
+How much do I need to earn as a student to get the activity bonus?,Money & Banking,Studies & Daily Life,F
+How do I apply for the prime d'activité?,Money & Banking,Visa & Residence,A
+When is the prime d'activité paid?,Money & Banking,Studies & Daily Life,F
+Do I need to make a quarterly declaration for the prime d'activité?,Money & Banking,Studies & Daily Life,F
+What is the state-guaranteed student loan?,Money & Banking,Studies & Daily Life,F
+Can I get a student loan without a guarantor in France?,Money & Banking,Health,D
+How much can I borrow with the prêt étudiant garanti par l'État?,Money & Banking,Studies & Daily Life,F
+Can a foreign student get the state-guaranteed student loan?,Money & Banking,Studies & Daily Life,F
+What is the interest rate of the state-guaranteed student loan?,Money & Banking,Studies & Daily Life,F
+When do I start repaying the prêt étudiant garanti?,Money & Banking,Visa & Residence,A
+How much are university tuition fees in France this year?,Studies & Daily Life,Studies & Daily Life,F
+What is the CVEC and do I have to pay it?,Studies & Daily Life,Studies & Daily Life,F
+How much is the CVEC?,Studies & Daily Life,Studies & Daily Life,F
+Can I get the CVEC refunded?,Studies & Daily Life,Studies & Daily Life,F
+Are scholarship students exempt from tuition fees?,Studies & Daily Life,Studies & Daily Life,F
+Do I pay twice if I'm enrolled in two degrees?,Studies & Daily Life,Visa & Residence,A
+Who is exempt from paying the CVEC?,Studies & Daily Life,Studies & Daily Life,F
+How do I pay the CVEC?,Studies & Daily Life,Studies & Daily Life,F
+What are the registration fees for a master's at a public university?,Studies & Daily Life,Studies & Daily Life,F
+What are the reduced tuition rates?,Studies & Daily Life,Studies & Daily Life,F
