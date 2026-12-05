@@ -3,7 +3,7 @@
 Space: https://huggingface.co/spaces/jawadmallat/student-admin-assistant (ZeroGPU, app commit `e02239d`).
 The 18 inputs and their expected results were written before the Space existed. Each was run once. Times are the full round trip from a laptop through the Space's public API, unless marked as a phone test.
 
-Verdicts were first written by the AI assistant (Claude), checked against the guide text in `data/corpus.jsonl`. **Still to be confirmed by a person.**
+Verdicts were first written by the AI assistant (Claude), checked against the guide text in `data/corpus.jsonl`. **Confirmed by Jawad Mallat on 5 Dec 2026** (no changes).
 
 This is a robustness check, not an evaluation score. Do not compare it with the RAG test results. Only s01–s03 come from the proposal; s01 and s02 are also RAG test questions (q01, n01), and s03 is a classifier training question. Nothing was tuned on any input.
 
