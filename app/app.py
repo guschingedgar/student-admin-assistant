@@ -3,7 +3,9 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import spaces  # Before torch: on a ZeroGPU Space it must load first. Elsewhere it does nothing.
@@ -21,7 +23,25 @@ if "CLASSIFIER_MODEL_ID" not in os.environ:
     os.environ["CLASSIFIER_MODEL_ID"] = snapshot_download(CLASSIFIER_REPO, revision=CLASSIFIER_REVISION)
 
 from pipeline import RAG, RAGConfig, RAGIndex, Embedder, Reranker, HFChatLLM  # noqa: E402
-from classifier.inference import classify  # noqa: E402
+
+# The classifier runs in its own process (see classifier_server.py for why).
+_classifier = {"proc": None, "lock": threading.Lock()}
+
+
+def classify(question):
+    """Adem's classify(), answered by classifier_server.py. Restarts the helper process if it died."""
+    with _classifier["lock"]:
+        proc = _classifier["proc"]
+        if proc is None or proc.poll() is not None:
+            proc = _classifier["proc"] = subprocess.Popen(
+                [sys.executable, str(ROOT / "app" / "classifier_server.py")],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        proc.stdin.write(json.dumps(question) + "\n")
+        proc.stdin.flush()
+        line = proc.stdout.readline()
+    if not line:
+        raise RuntimeError("The classifier process stopped")
+    return json.loads(line)
 
 # Practice (dev) questions, never test set questions. The last one should be refused.
 EXAMPLES = [

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FILES = [
     "app/app.py",
+    "app/classifier_server.py",
     "rag/pipeline.py",
     "rag/config.json",
     "rag/index/chunks.jsonl",
