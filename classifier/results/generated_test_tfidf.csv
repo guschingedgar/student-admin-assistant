@@ -1,0 +1,62 @@
+question,expected,prediction
+What is a récépissé for a residence permit application?,Visa & Residence,Visa & Residence
+How long is a receipt of residence permit application valid?,Visa & Residence,Visa & Residence
+Can I work while I only have a récépissé?,Visa & Residence,Work & Internships
+How do I renew my récépissé if the prefecture has not decided yet?,Visa & Residence,Housing
+Can I travel outside France with a récépissé?,Visa & Residence,Studies & Daily Life
+What proof of address do I need for my residence permit application?,Visa & Residence,Visa & Residence
+"I live with a friend, how do I prove my address for my titre de séjour?",Visa & Residence,Visa & Residence
+"I'm staying in a hotel, what address proof can I give the prefecture?",Visa & Residence,Housing
+"I have a problem with the prefecture on my residence permit application, what are my options?",Visa & Residence,Visa & Residence
+Who can I contact if the prefecture does not answer my titre de séjour request?,Visa & Residence,Visa & Residence
+Is an internship agreement (convention de stage) mandatory?,Work & Internships,Work & Internships
+What is the maximum length of an internship in France?,Work & Internships,Work & Internships
+Is my internship paid in France?,Work & Internships,Work & Internships
+Do interns get days off?,Work & Internships,Housing
+Does the company have to reimburse my public transport as an intern?,Work & Internships,Work & Internships
+what tasks can an intern not be asked to do,Work & Internships,Work & Internships
+Can I do two internships in a row at the same company?,Work & Internships,Studies & Daily Life
+Is there a waiting period between two interns on the same position?,Work & Internships,Money & Banking
+What happens if my internship is interrupted?,Work & Internships,Work & Internships
+Do interns have the same rights as employees for lunch and canteen?,Work & Internships,Housing
+What is the APL and who can get it?,Housing,Housing
+How is the APL amount calculated?,Housing,Housing
+How long does the CAF take to process an APL request?,Housing,Housing
+Is the APL paid to me or to my landlord?,Housing,Housing
+"My APL request was rejected, can I contest it?",Housing,Housing
+Do I have to tell the CAF if my rent changes?,Housing,Housing
+When is the APL paid each month?,Housing,Housing
+What is the Visale guarantee?,Housing,Housing
+"I don't have a French guarantor, can Visale act as my guarantor?",Housing,Health
+How do I apply for the Visale guarantee as a student?,Housing,Health
+Is Visale free for students under 30?,Housing,Housing
+what unpaid rent does visale cover,Housing,Housing
+Is home insurance mandatory for tenants in France?,Housing,Health
+When must I give my landlord the home insurance certificate?,Housing,Housing
+What happens if I don't insure my rented flat?,Housing,Housing
+What document proves I am legally in France for social security?,Health,Health
+Do I need a residence permit to get French social security as a non-European?,Health,Visa & Residence
+"Ameli asks me for a proof of legal residence, which documents are accepted?",Health,Housing
+How do I get a Carte Vitale?,Health,Housing
+"I just arrived in France, when will I get my first Carte Vitale?",Health,Visa & Residence
+"I lost my Carte Vitale, what do I do?",Health,Visa & Residence
+Is there a digital version of the Carte Vitale?,Health,Money & Banking
+What is the Carte Vitale used for?,Health,Housing
+how often should i update my carte vitale,Health,Visa & Residence
+"My name is misspelled on my Carte Vitale, how do I fix it?",Health,Studies & Daily Life
+"I got a suspicious email about my Carte Vitale, is it a scam?",Health,Housing
+What is a bank account agreement (convention de compte)?,Money & Banking,Money & Banking
+Can my bank change the account fees without telling me?,Money & Banking,Money & Banking
+How do I terminate my bank account agreement?,Money & Banking,Money & Banking
+Can I contest a fee written in my convention de compte?,Money & Banking,Housing
+What is the Dossier Social Étudiant?,Money & Banking,Housing
+What documents do I attach to my DSE as a foreign student?,Money & Banking,Visa & Residence
+How do I know if my DSE was validated?,Money & Banking,Housing
+when should i submit my DSE for a scholarship,Money & Banking,Visa & Residence
+Can I ask for a scholarship and a CROUS room in the same DSE?,Money & Banking,Housing
+What is the student-entrepreneur status?,Studies & Daily Life,Housing
+How do I apply for the SNEE status?,Studies & Daily Life,Housing
+What are the benefits of being a student-entrepreneur?,Studies & Daily Life,Housing
+How long does the student entrepreneur status last?,Studies & Daily Life,Visa & Residence
+Who can apply to be a student-entrepreneur?,Studies & Daily Life,Work & Internships
+What is a Pépite in the student entrepreneur programme?,Studies & Daily Life,Visa & Residence

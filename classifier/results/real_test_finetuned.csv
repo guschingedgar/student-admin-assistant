@@ -1,0 +1,140 @@
+question,expected,raw_prediction,confidence,prediction
+How to obtain a Numéro de Sécurité Sociale in France fully online with a Passport Talent,Health,Health,0.2264,Unclear
+I recently became an EU national from a country different of the one I live. How do I get insured?,Health,Money & Banking,0.4363,Unclear
+How can I take a medical check in Paris without any visa and insurance program?,Health,Visa & Residence,0.4089,Unclear
+French Mutuelle when both spouses are working,Health,Health,0.7318,Health
+"Can I visit a doctor in France, and pay for myself, after I leave France?",Health,Health,0.7779,Health
+Health care reimbursements from CPAM,Health,Health,0.5465,Health
+Health insurance for expats in France,Health,Health,0.6771,Health
+"Health Insurance for someone over 28 w/ dual US/German citizenship, moving to Paris from California for 4-8 months to study at the Sorbonne",Health,Health,0.7325,Health
+France health insurance for non-EU resident with EU passport,Health,Health,0.7403,Health
+Health insurance when moving to France,Health,Health,0.6703,Health
+"What's the point of declaring a general practitioner (""médecin traitant"") in France?",Health,Health,0.8252,Health
+How to find an English-speaking general practitioner in France?,Health,Health,0.5015,Health
+Using the European Health Insurance Card (EHIC) in France,Health,Health,0.8132,Health
+"Getting a ""mutuelle"" in France with EU health insurance",Health,Health,0.8209,Health
+How to ask your employer to be your guarantor in France?,Housing,Work & Internships,0.3743,Unclear
+How to find a room in Lille under these conditions?,Housing,Housing,0.8887,Housing
+How to rent in France before applying for a visa,Housing,Housing,0.4398,Unclear
+French housing agencies refuse to accept a foreign guarantor,Housing,Housing,0.7598,Housing
+Is a renter of a room in France required by law to provide a proof of residence?,Housing,Housing,0.8314,Housing
+"In France, do I have to pay rent even though the landlord re-let the apartment before the end of the contract?",Housing,Housing,0.8998,Housing
+Notice period for terminating lease in France,Housing,Housing,0.7996,Housing
+How to find long term accomodation online in France?,Housing,Health,0.468,Health
+Extending French rental contract for less than 1 year,Housing,Housing,0.7588,Housing
+Rental contract in France can only be terminated at the end of a calendar month?,Housing,Housing,0.7331,Housing
+Why do landlords in France sometimes ask for a RIB?,Housing,Housing,0.8861,Housing
+Until what date do you have to pay rent in France when vacating a flat?,Housing,Housing,0.8977,Housing
+"Are there alternatives to a cheque for ""caution"" (deposit) when renting as a new arrival in France?",Housing,Housing,0.8596,Housing
+"Finding short term shared accomodation in France (not Paris), from abroad before you move?",Housing,Housing,0.3754,Unclear
+"When trying to rent in France, what is this ""dossier"" I keep hearing about, and how do I get/produce one?",Housing,Housing,0.8475,Housing
+Job needed for French bank account?,Money & Banking,Money & Banking,0.6133,Money & Banking
+what If I leave France without closing my account of french bank?,Money & Banking,Money & Banking,0.7354,Money & Banking
+"Internship in France, need to declare income in France or not?",Money & Banking,Work & Internships,0.8264,Work & Internships
+"As a foreigner opening a first bank account in France, how long to get a cheque book?",Money & Banking,Money & Banking,0.7387,Money & Banking
+Financial aid while studying in France,Money & Banking,Money & Banking,0.5066,Money & Banking
+"As a new arrival in France, will I have problems using a non-French Euro bank account?",Money & Banking,Money & Banking,0.6691,Money & Banking
+How to open bank account in France if I don't have address of residence yet,Money & Banking,Money & Banking,0.7141,Money & Banking
+"Changing US driving permit to French one, when the test was in an non-agreement state but the ID is from an agreement state",Studies & Daily Life,Studies & Daily Life,0.4606,Studies & Daily Life
+Are there stages sécurité routière conducted in English?,Studies & Daily Life,Money & Banking,0.3612,Unclear
+I'm not French and I can't drive. Can I learn how to drive in France?,Studies & Daily Life,Studies & Daily Life,0.6175,Studies & Daily Life
+Driving in France with a foreign license after residency has expired,Studies & Daily Life,Studies & Daily Life,0.6628,Studies & Daily Life
+How to have a foreign diploma recognized in France?,Studies & Daily Life,Work & Internships,0.4152,Unclear
+What do I need to get a driver's license in France?,Studies & Daily Life,Studies & Daily Life,0.5913,Studies & Daily Life
+Getting a driver's license in France as a foreigner,Studies & Daily Life,Studies & Daily Life,0.615,Studies & Daily Life
+Driving car in France on non-French driving license,Studies & Daily Life,Studies & Daily Life,0.698,Studies & Daily Life
+Exchanging an American driving license for a French one,Studies & Daily Life,Studies & Daily Life,0.7428,Studies & Daily Life
+In France: when can bicycles ride against the traffic in one way streets in zone 30?,Unclear,Housing,0.4616,Housing
+France - Is there a way to tell if someone lost their citizenship due to 50 year rule?,Unclear,Visa & Residence,0.7927,Visa & Residence
+"How can I find out if my mother ever got french citizenship? She went to France when she was 3 months old, schooled in France, there for approx 24 yrs",Unclear,Visa & Residence,0.6861,Visa & Residence
+Children born in the UK to a French father,Unclear,Visa & Residence,0.2859,Unclear
+Remote work in Indian NGO from France,Unclear,Work & Internships,0.3222,Unclear
+Can a US-based contractor work for a French company?,Unclear,Housing,0.4002,Unclear
+How long does it take for mail from France to reach my address in India?,Unclear,Visa & Residence,0.5064,Visa & Residence
+How to get a French simcard without a French address?,Unclear,Money & Banking,0.4293,Unclear
+Do I need to pay taxes in Italy if I'm inheriting in France?,Unclear,Money & Banking,0.3876,Unclear
+Finding a French immigration lawyer,Unclear,Visa & Residence,0.6003,Visa & Residence
+How to get a France Connect account for a non-French national living abroad?,Unclear,Money & Banking,0.5765,Money & Banking
+French physical therapist working in the US?,Unclear,Health,0.7217,Health
+"When applying for an EB-2 NIW green card as a French citizen, can I somewhere in the process ask the USCIS to only use my 1st first name (+last name)?",Unclear,Visa & Residence,0.6914,Visa & Residence
+Forgot about an accident when signed up for car insurance,Unclear,Housing,0.2582,Unclear
+Can I acquire French citizenship through my father if he passed away?,Unclear,Visa & Residence,0.6263,Visa & Residence
+Why are French-German-Swiss borders left unguarded and open on Sundays and evenings?,Unclear,Housing,0.492,Housing
+Which one is the right status to be a freelancer in france- SAS SASU EURL EIRL SARL?,Unclear,Work & Internships,0.7165,Work & Internships
+I want to become a French citizen as my father was born in France to American parents on French soil,Unclear,Visa & Residence,0.6572,Visa & Residence
+How do I become a French citizen via a higher education/talent visa?,Unclear,Work & Internships,0.5287,Work & Internships
+Taxes when importing a new car from Spain into France,Unclear,Money & Banking,0.3264,Unclear
+Are the package deliveries from France (Paris) to Thailand (Bangkok) delayed/blocked due to COVID-19?,Unclear,Housing,0.3298,Unclear
+How to know ahead of time the price of a call via Google Voice from the US to France for a `+338` number?,Unclear,Money & Banking,0.4,Unclear
+Is it necessary to fill in a French tax return for 2019 if I was not paid for my work until 2020?,Unclear,Money & Banking,0.5268,Money & Banking
+Buying a property in France when living in the UK,Unclear,Housing,0.5134,Housing
+"In France, is lunch included in an 8 hour shift?",Unclear,Work & Internships,0.311,Unclear
+UK car registered in France,Unclear,Studies & Daily Life,0.378,Unclear
+France speeding tickets,Unclear,Studies & Daily Life,0.2671,Unclear
+Will a (landline) phone bought in France work in Germany?,Unclear,Money & Banking,0.3317,Unclear
+Expatriate leaving France: Who should I notify (taxes/etc) that I'm moving out?,Unclear,Housing,0.486,Housing
+Best way to move $100k+ from France to US?,Unclear,Money & Banking,0.5211,Money & Banking
+How can I call a 4-digit French phone number from the US?,Unclear,Visa & Residence,0.2464,Unclear
+How can I watch French TV programs on American internet?,Unclear,Money & Banking,0.2462,Unclear
+Inheriting French Property. Is it Possible From the US?,Unclear,Housing,0.6927,Housing
+How much is car tax in France?,Unclear,Housing,0.4267,Unclear
+Should my French first names be separated with commas or just spaces when used in the USA? Or should I simply use my first first name only?,Unclear,Visa & Residence,0.3612,Unclear
+Mailing an envelope overseas with return postage,Unclear,Visa & Residence,0.3243,Unclear
+Thrift stores or other similar second hand shops in France,Unclear,Money & Banking,0.3914,Unclear
+Sending Excess Baggage and Personal Effects from France to USA,Unclear,Visa & Residence,0.6007,Visa & Residence
+State of cell phone providers in France,Unclear,Money & Banking,0.3436,Unclear
+What do I need to do to move my pets with me to France?,Unclear,Housing,0.6819,Housing
+Is it true that having speed camera alerter is illegal in France?,Unclear,Money & Banking,0.2408,Unclear
+"French Post: What is the difference between ""post export"" and ""lettre prioritaire""",Unclear,Money & Banking,0.4915,Money & Banking
+"As an EU citizen living in France, how can I register to vote (eg EU elections)?",Unclear,Visa & Residence,0.564,Visa & Residence
+Can a French national keep their life insurance when moving to the US?,Unclear,Health,0.4723,Health
+Lost French student visa as a US citizen,Visa & Residence,Visa & Residence,0.8431,Visa & Residence
+"Type D Visiteur, VLS-TS - is this a visa or residence permit",Visa & Residence,Visa & Residence,0.8807,Visa & Residence
+"As a non-EU citizen with a French titre de séjour, is it possible to stay in Switzerland exceeding 90 days?",Visa & Residence,Visa & Residence,0.873,Visa & Residence
+French student long stay visa appeal,Visa & Residence,Visa & Residence,0.8698,Visa & Residence
+I got a p2 vls ts visa when I should have gotten a p3 vls visa,Visa & Residence,Visa & Residence,0.8618,Visa & Residence
+Traveling out of France waiting on first carte de séjour,Visa & Residence,Visa & Residence,0.7744,Visa & Residence
+Have I applied for my Carte de Sejour incorrectly? Does having a long stay visa affect my application?,Visa & Residence,Visa & Residence,0.8833,Visa & Residence
+What to do if my French visa is lost?,Visa & Residence,Visa & Residence,0.8805,Visa & Residence
+French long-stay student visa rejection,Visa & Residence,Visa & Residence,0.8795,Visa & Residence
+What are the rules for visa-free travel to France if it is followed immediately by a 90+ day visa?,Visa & Residence,Visa & Residence,0.8797,Visa & Residence
+Will I be stopped by the immigration team when I travel from Paris to India if I don't have a valid Titre de Séjour. It's in process and it's pending,Visa & Residence,Visa & Residence,0.8594,Visa & Residence
+Entry to France with American passport while waiting on a carte de séjour renewal,Visa & Residence,Visa & Residence,0.8733,Visa & Residence
+Residence permit online application [France],Visa & Residence,Visa & Residence,0.8636,Visa & Residence
+For how many days should I book an Airbnb in order to get a French Student Visa?,Visa & Residence,Visa & Residence,0.4944,Visa & Residence
+Should I book tickets of flight before getting visa?,Visa & Residence,Visa & Residence,0.7927,Visa & Residence
+What happens if my current residence permit expires before my application for a new one is processed?,Visa & Residence,Visa & Residence,0.8792,Visa & Residence
+Can my nephew from Mauritius come and study in France?,Visa & Residence,Visa & Residence,0.5162,Visa & Residence
+Will my current employer be contacted for French student visa?,Visa & Residence,Work & Internships,0.6899,Work & Internships
+Date on entry stamp issue for extension of titre de séjour,Visa & Residence,Visa & Residence,0.7388,Visa & Residence
+Titre de Sejour - Leaving France,Visa & Residence,Visa & Residence,0.8169,Visa & Residence
+Application for carte de séjour,Visa & Residence,Visa & Residence,0.7217,Visa & Residence
+Haven't recieved a text for collection of CDS,Visa & Residence,Housing,0.2547,Unclear
+Carte de séjour waiting,Visa & Residence,Visa & Residence,0.6298,Visa & Residence
+What do I do if my Recepisse is about to expire and I still haven't received my carte de sejour?,Visa & Residence,Visa & Residence,0.5951,Visa & Residence
+"Need to apply for ""titre de séjour"" within two months of arrival but no available appointment at prefecture",Visa & Residence,Visa & Residence,0.8449,Visa & Residence
+How to check the status of carte de sejour Application?,Visa & Residence,Visa & Residence,0.8171,Visa & Residence
+"How long does it take to get a carte de sejour from Antony sub prefecture, France?",Visa & Residence,Visa & Residence,0.7755,Visa & Residence
+Carte de Sejour - Validity after leaving France,Visa & Residence,Visa & Residence,0.7786,Visa & Residence
+Student Visa for France for 64 year old,Visa & Residence,Visa & Residence,0.8363,Visa & Residence
+"Waiting for my first titre de séjour, can i visit the USA (home country)",Visa & Residence,Visa & Residence,0.8512,Visa & Residence
+Can I study French at France without visa (Schengen rule) or need a student visa?,Visa & Residence,Visa & Residence,0.8039,Visa & Residence
+How long can I stay in France after my titre de séjour and récépissé have ended,Visa & Residence,Visa & Residence,0.8574,Visa & Residence
+How long does it take for the carte de séjour (residence permit) to be issued from the date of application?,Visa & Residence,Visa & Residence,0.8709,Visa & Residence
+Status on a carte de séjour application,Visa & Residence,Visa & Residence,0.788,Visa & Residence
+Travel with récépissé for Carte de Séjour,Visa & Residence,Visa & Residence,0.6996,Visa & Residence
+France long stay student visa refusals,Visa & Residence,Visa & Residence,0.8761,Visa & Residence
+Travel while waiting for Carte de Sejour,Visa & Residence,Visa & Residence,0.7804,Visa & Residence
+Does a carte de séjour extend your visa?,Visa & Residence,Visa & Residence,0.8761,Visa & Residence
+Can I leave France and re-enter with French student visa?,Visa & Residence,Visa & Residence,0.8811,Visa & Residence
+Can I get a French long-stay visa after entering on a short-stay visa?,Visa & Residence,Visa & Residence,0.8854,Visa & Residence
+Medical test OFII in France,Visa & Residence,Health,0.7975,Health
+How to renew student visa in France?,Visa & Residence,Visa & Residence,0.8844,Visa & Residence
+How long does it take to renew carte de sejour?,Visa & Residence,Visa & Residence,0.7005,Visa & Residence
+What does one need to apply for a titre (carte?) de séjour in France?,Visa & Residence,Visa & Residence,0.71,Visa & Residence
+Student visa to tourist visa in France,Visa & Residence,Visa & Residence,0.859,Visa & Residence
+Working more than 20 hours per week on student visa in France,Work & Internships,Work & Internships,0.8125,Work & Internships
+Working for a company I co-own in the US while in France (and student visas...),Work & Internships,Work & Internships,0.6754,Work & Internships
+Employment in France after a master's degree,Work & Internships,Work & Internships,0.7943,Work & Internships
+Convention de Stage in English,Work & Internships,Housing,0.2543,Unclear
+France study & working,Work & Internships,Work & Internships,0.4536,Unclear
