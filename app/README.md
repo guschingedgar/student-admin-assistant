@@ -38,7 +38,7 @@ To update the Space, from the repository root, logged in with `.venv/bin/hf auth
 .venv/bin/python app/deploy_space.py <user>/<space-name>
 ```
 
-`deploy_space.py` copies only the files the app needs (`app/app.py`, `rag/pipeline.py`, `rag/config.json`, `rag/index/`, `classifier/inference.py`, `classifier/rejection.json`), with `app/requirements.txt` and a Space README at the root, and uploads them. Use `--dry-run` to see the list without uploading.
+`deploy_space.py` copies only the files the app needs (`app/app.py`, `rag/pipeline.py`, `rag/config.json`, `rag/index/`, `classifier/inference.py`, `classifier/rejection.json`), with `app/requirements.txt` (without `spaces`, which the Space installs itself) and a Space README at the root, and uploads them. Use `--dry-run` to see the list without uploading.
 
 ## Files
 

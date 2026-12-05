@@ -59,7 +59,9 @@ def build(folder):
     for name in FILES:
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, folder / name)
-    shutil.copy2(ROOT / "app" / "requirements.txt", folder / "requirements.txt")
+    # The Space installs its own `spaces` package; pinning another version breaks the build.
+    lines = (ROOT / "app" / "requirements.txt").read_text().splitlines()
+    (folder / "requirements.txt").write_text("\n".join(l for l in lines if not l.startswith("spaces")) + "\n")
     (folder / "README.md").write_text(README, encoding="utf-8")
     return sorted(p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file())
 
