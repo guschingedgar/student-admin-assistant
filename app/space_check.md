@@ -50,4 +50,11 @@ Hugging Face limits logged-out visitors **per internet address**, so everyone be
 - Home network: blocked after about 16 GPU calls (most were failed calls during the deployment problems, see `test_log.md`); still blocked about 45 minutes later.
 - Phone's mobile network: blocked after **6** calls (3 from the phone, then 3 from the laptop through its hotspot). Mobile networks often share one address between many customers, so other people's use may have counted; we cannot tell.
 
+What we found about why (5 Dec 2026):
+- **Guests are counted per internet address.** A Hugging Face team member: "Non-logged-in users have quota based on their IP addresses" ([forum, Jul 2025](https://discuss.huggingface.co/t/zerogpu-quota-error-when-i-logged-in/164314)). Devices behind the same router or mobile network share that address, so they share the allowance.
+- **There is a daily limit on the number of runs, besides GPU time.** Hugging Face announced that "a limit was introduced on how many times free users can run ZeroGPU Spaces per day" (quoted in [this forum thread](https://discuss.huggingface.co/t/what-is-the-guest-daily-zerogpu-quota/179433)). Its value is not published. The `spaces` code has a separate refusal reason for it (`runs-exceeded`).
+- **Failed calls count** (community answer, [forum, Jul 2026](https://discuss.huggingface.co/t/zero-gpu-limit-reached-even-through-failed-attempts/177659)). About 12 of our home address's runs were failed calls during the deployment problems.
+- **Every question uses one run, even a refusal,** because the search models run on the GPU. Empty and too-long inputs and the Classify tab use none.
+- **Time is checked against the requested duration.** The `spaces` code compares the requested duration with what is left before starting a call; on this GPU type the request is multiplied by 1.5, so our 30 s becomes 45 s.
+
 So a logged-out visitor may get only a handful of answers, fewer on a shared network such as a campus. Logged-in visitors (a free Hugging Face account) have their own, larger allowance. When the limit is reached, the Ask tab says so and suggests logging in; the Classify tab keeps working.
