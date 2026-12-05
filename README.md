@@ -25,8 +25,11 @@ data/          corpus, labelled questions, test sets, documentation (see data/DA
 scripts/       scripts that rebuild every data file from the raw downloads
 rag/           RAG pipeline
 classifier/    fine-tuning, baselines and evaluation
-app/           Gradio app for the Hugging Face Space
+app/           Gradio app for the Hugging Face Space (run instructions: app/README.md)
+notebooks/     reproduce.ipynb: reruns or recomputes every result
 ```
+
+**Reproduce the results:** open [`notebooks/reproduce.ipynb`](notebooks/reproduce.ipynb) in Google Colab ([link](https://colab.research.google.com/github/guschingedgar/student-admin-assistant/blob/main/notebooks/reproduce.ipynb)) with a T4 GPU and run all cells.
 
 ## Data at a glance
 
