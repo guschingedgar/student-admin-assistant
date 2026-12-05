@@ -50,3 +50,12 @@ Changing these in the app would make it behave differently from the evaluated RA
 - Missed retrieval (a4) and gate 1 refusing the right passage (a6).
 - Gate 3 does not accept the guide's update date (x6, x7).
 - "Not found in the passages" wording shown as an answer (x8, also test question q06).
+
+## Classifier in the app (5 Dec 2026)
+Adem's classifier (`adembennjima/student-admin-assistant-classifier`, threshold 0.46) was added to the app. When the RAG refuses and the category is not `Unclear`, the app links the matching Service-Public theme page.
+
+Checked on the 10 practice questions and the inputs above (not on the classifier's test sets), through the local web server:
+- All 13 inputs the RAG answered (12 practice and new questions, plus the French question) got a category that looked right to the AI assistant.
+- 10 of the 17 refused inputs were `Unclear`, so no link was shown.
+- 7 refused inputs still got a category and a link. Some fit the question: rent receipt and EDF contract (Housing), gap year (Studies & Daily Life), income tax in Italy (Money & Banking). Others did not: "What is the capital of Australia?" (Housing, confidence 0.49), the mobile phone plan (Money & Banking, 0.48) and registering a dog (Housing, 0.48).
+- Because of these, the link text says "If your question is about …" instead of stating the category as a fact. We did not change the 0.46 threshold, which Adem chose on dev data.
