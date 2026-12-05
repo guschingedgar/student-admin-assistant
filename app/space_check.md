@@ -1,6 +1,7 @@
 # Live check of the Hugging Face Space (5 Dec 2026)
 
 Space: https://huggingface.co/spaces/jawadmallat/student-admin-assistant (ZeroGPU, app commit `e02239d`).
+Afterwards (commit `7e9395a`) the GPU time reserved per answer went from 30 s to 15 s and a log-in hint was added. s01, s03, s06 and s12 were run again logged in on that version: same answers, 2.7 to 8.2 s, no duration warnings.
 The 18 inputs and their expected results were written before the Space existed. Each was run once. Times are the full round trip from a laptop through the Space's public API, unless marked as a phone test.
 
 Verdicts were first written by the AI assistant (Claude), checked against the guide text in `data/corpus.jsonl`. **Confirmed by Jawad Mallat on 5 Dec 2026** (no changes).
