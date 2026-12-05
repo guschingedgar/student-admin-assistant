@@ -23,7 +23,7 @@ If you have no `python3.12`, [uv](https://docs.astral.sh/uv/) can make the envir
 
 Then open http://127.0.0.1:7860. Run the app from the repository root as shown: it reads `rag/` and `classifier/` from there.
 
-- The first start downloads about 5 GB of models from Hugging Face (multilingual-e5-base, bge-reranker-v2-m3, Qwen2.5-1.5B-Instruct and the classifier, pinned to revision `16865297`). Later starts take about 15 seconds on the M5.
+- The first start downloads about 7 GB of models from Hugging Face (multilingual-e5-base 1.1 GB, bge-reranker-v2-m3 2.3 GB, Qwen2.5-1.5B-Instruct 3.1 GB, and the classifier 0.3 GB, pinned to revision `16865297`). With the models already downloaded, the app was ready in 15 to 40 seconds on the M5. It used about 7 GB of memory while answering.
 - On a CPU, an answer takes about 10 to 16 seconds and a refusal about 1 second (M5, 5 Dec 2026). A classification takes under 0.1 second.
 - On a CPU the answer model runs in float32. The RAG test was run on a GPU in float16, so a few answers can differ from the recorded test results.
 - On macOS, `app.py` imports `torch` before FAISS on purpose: the other order crashes Python.
