@@ -86,9 +86,9 @@ def answer_on_gpu(question):
 
 
 def is_quota_error(error):
-    """True for ZeroGPU errors about GPU time running out."""
+    """True for ZeroGPU errors about GPU time running out (not for other GPU errors)."""
     text = f"{type(error).__name__} {error}".lower()
-    return "zerogpu" in text or "gpu limit" in text or "quota" in text
+    return "quota" in text or "gpu limit" in text
 
 
 # A trailing "SOURCE: [F2231], [F16162]." the pipeline leaves when the model names several guides.
