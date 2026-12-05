@@ -30,7 +30,9 @@ Then open http://127.0.0.1:7860. Run the app from the repository root as shown: 
 
 ## The Hugging Face Space
 
-The Space runs the same `app.py` on **ZeroGPU** (free GPU time shared between visitors). `app.py` asks for at most 30 seconds of GPU per answer, so visitors who are not logged in (2 GPU-minutes a day, per the [ZeroGPU docs](https://huggingface.co/docs/hub/en/spaces-zerogpu), read 5 Dec 2026) can ask several questions. When the GPU time runs out, the Ask tab says so; the Classify tab runs on CPU and keeps working.
+The Space runs the same `app.py` on **ZeroGPU** (free GPU time shared between visitors). Each question that reaches the models uses one GPU call; empty or too-long inputs and the Classify tab use none. `app.py` reserves 15 seconds of GPU per answer (answers took under 5 seconds).
+
+Visitors who are **not logged in** to Hugging Face are counted per internet address, so everyone on the same network shares one small allowance: 2 GPU-minutes a day per the [ZeroGPU docs](https://huggingface.co/docs/hub/en/spaces-zerogpu) (read 5 Dec 2026), plus a daily limit on the number of calls whose size is not published. In our tests a logged-out address was blocked after 6 to 16 calls (`space_check.md`). **Logged-in visitors**, even with a free account, have their own allowance, so open the Space at huggingface.co/spaces/jawadmallat/student-admin-assistant while logged in. When the GPU allowance runs out, the Ask tab says so; the Classify tab runs on CPU and keeps working.
 
 To update the Space, from the repository root, logged in with `.venv/bin/hf auth login` (a write token, typed in your own terminal):
 
