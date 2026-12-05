@@ -87,3 +87,14 @@ Run through the local web server (M5 MacBook Air, CPU), one run each, inputs wri
 
 Not tested here: the ZeroGPU quota message (needs a Space; the check function was tested on the `spaces` 0.53.0 exception class).
 The weather question is kept as a Classify example, and the tab says that off-topic questions can still get a label. Changing the example or the threshold to hide the failure would be tuning on what we see.
+
+## Deploying to the Hugging Face Space (5 Dec 2026)
+Space: `jawadmallat/student-admin-assistant`, ZeroGPU (half an NVIDIA RTX Pro 6000 Blackwell, MIG slice), PRO account. torch 2.13.0+cu130, driver 595.112.13.
+
+What went wrong, in order:
+1. **Build failed:** the Space installs its own `spaces` package (0.52.1); our pin `spaces==0.53.0` conflicted. Fix: `deploy_space.py` leaves `spaces` out of the Space's requirements.
+2. **Every answer failed** with `RuntimeError: No CUDA GPUs are available` inside ZeroGPU's own worker start-up, before our code ran. A minimal app with the same packages worked, so the platform and versions were fine. Loading the app's parts one by one on the Space showed that the index, the three RAG models and the classifier's loading were fine, but **one classifier prediction in the app's main process** made every later GPU task fail. Fix: the classifier runs in its own process (`app/classifier_server.py`), with Adem's unchanged code and model; labels and confidences are identical (checked on 3 inputs).
+3. **Our error handling was wrong:** it showed visitors the "free GPU time is used up" message for error 2, because it matched the word "ZeroGPU" in the error's name. Fix: only quota errors get that message. This was an AI-written bug, caught by reading the Space logs.
+4. **Logged-out limit on the number of GPU calls:** after about 16 logged-out GPU calls from one address in one afternoon (most of them failed calls from error 2), the Space answered "You have exceeded your ZeroGPU runs limit". This is a limit on the number of calls, separate from the 2 GPU-minutes a day in the docs; the docs do not give its size or reset time. Our app shows its quota message for it.
+
+After the fixes, logged in as the Space owner: an answer in 6.5 s, a refusal in 8.2 s (each call first waits for a GPU slice), a classification in under 0.1 s. Build about 1 min, start about 40 to 50 s including the model download.
