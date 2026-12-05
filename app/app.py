@@ -58,7 +58,7 @@ CLASSIFY_EXAMPLES = [
     "What is the weather like in Lyon in winter?",
 ]
 MAX_CHARS = 500  # The search model only reads the start of very long inputs.
-GPU_SECONDS = 30  # GPU time asked for per answer on ZeroGPU. Short requests keep visitors' quota usable.
+GPU_SECONDS = 15  # GPU time reserved per answer on ZeroGPU (answers took under 5 s). Shorter lets more through.
 THRESHOLD = json.loads((ROOT / "classifier" / "rejection.json").read_text())["threshold"]
 
 NOTE = ("**Check the official source.** Answers come from a small AI model and can be wrong, "
@@ -68,6 +68,8 @@ QUOTA_TEXT = ("The free GPU time for this demo is used up for now. Visitors who 
               "The Classify tab still works.")
 FRENCH_NOTE = ("\n\n(Note: the model answered in French, although it is told to answer in English. "
                "The official page below is in French too.)")
+LOGIN_TIP = ("**Log in to Hugging Face for more questions.** Each answer uses free GPU time. Visitors who are not "
+             "logged in share a small allowance with everyone on the same network; a free account has its own.")
 UNCLEAR = "Unclear (outside the six areas, or the model is not sure)"
 ABOUT = """**About this demo.** A student group project for Business Data Science (AIDAMS), not an official service.
 
@@ -186,7 +188,8 @@ with gr.Blocks(title="Student Admin Assistant") as demo:
     gr.Markdown("# Student Admin Assistant\n"
                 "Questions in English about French admin procedures for international students.")
     with gr.Tab("Ask"):
-        gr.Markdown("Get an answer from the official Service-Public guides, with its source.\n\n" + NOTE)
+        gr.Markdown("Get an answer from the official Service-Public guides, with its source.\n\n" + NOTE
+                    + "\n\n" + LOGIN_TIP)
         question = gr.Textbox(label="Your question")
         button = gr.Button("Ask", variant="primary")
         answer = gr.Textbox(label="Answer", lines=6, interactive=False)
