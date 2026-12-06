@@ -14,5 +14,14 @@
   "gate3_number_formats": true,
   "detect_soft_refusal": true,
   "query_mode": "max",
-  "english_fix": "translate"
+  "english_fix": "translate",
+  "translator": "llm",
+  "answer_translator": "llm",
+  "glossary": "search",
+  "k_search_fr": 0,
+  "k_keyword": 30,
+  "brand_rule": false,
+  "condition_rule": false,
+  "context": "top_k",
+  "brand_notice": true
 }

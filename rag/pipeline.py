@@ -43,6 +43,88 @@ QUERY_FR_USER = "Translate this question into French. Write only the translation
 TRANSLATE_USER = ("Translate the following text into English. Keep every number, amount, date and guide ID "
                   "(like F1234) exactly as written. Write only the translation.\n\n{text}")
 
+# v3: dictionary of official French terms, built from the 73 guide titles (not from failing questions).
+# When the English pattern appears in the question, the French term is added to the French query, so the
+# search and the re-scoring see the words the guides actually use ("rent receipt" -> "quittance de loyer").
+GLOSSARY = [
+    (r"long[- ]stay visa|student visa|vls-ts", "visa de long séjour"),
+    (r"short[- ]stay visa|schengen visa|tourist visa", "visa de court séjour Schengen"),
+    (r"need a visa|visa requirement", "besoin d'un visa"),
+    (r"residen(ce|t) (permit|card)|resident permit|titre de s[ée]jour|carte de s[ée]jour", "titre de séjour carte de séjour"),
+    (r"application receipt|receipt (for|of) (my |the )?(residence |permit )?application|r[ée]c[ée]piss[ée]", "récépissé de demande de titre de séjour"),
+    (r"proof of (address|residence|domicile)", "justificatif de domicile"),
+    (r"\blost\b|\blose\b|\bloss\b", "perte"),
+    (r"stolen|\btheft\b|\bstole\b", "vol"),
+    (r"mobility (programme|program|scheme)|exchange student", "programme de mobilité"),
+    (r"\beu\b|\beea\b|european|schengen", "européen UE EEE"),
+    (r"entrance exam|competitive exam|admission exam|\bconcours\b", "concours"),
+    (r"\bwork\b|\bjob\b|working|employment", "travailler emploi"),
+    (r"after (my |the )?(studies|graduation|degree)|graduat|job search|look(ing)? for (a )?job", "recherche d'emploi après les études"),
+    (r"start (a|my own) (company|business)|entrepreneur|own business", "création d'entreprise"),
+    (r"internship|\bintern\b|placement|trainee", "stage stagiaire"),
+    (r"stipend|intern(ship)? (pay|salary|allowance)|paid internship|gratification", "gratification"),
+    (r"civil service|ministry|public (administration|service|sector)|government (office|department)", "fonction publique administration"),
+    (r"housing (aid|benefit|allowance|assistance|help)|help (to |with )?(pay(ing)? )?(my |the )?rent|\bapl\b|\bals\b|\balf\b", "aide au logement APL"),
+    (r"student (residence|housing|accommodation|dorm)|dormitory|\bdorm\b|crous", "logement étudiant Crous"),
+    (r"scholarship|\bgrant\b|bursary|\bdse\b", "bourse sur critères sociaux dossier social étudiant"),
+    (r"guarantor|guarantee|visale", "caution garant garantie Visale"),
+    (r"deposit", "dépôt de garantie"),
+    (r"move[- ]?in|check[- ]?in|inventory|condition report", "état des lieux d'entrée"),
+    (r"move[- ]?out|check[- ]?out|leaving (the|my) (flat|apartment)", "état des lieux de sortie"),
+    (r"flat[- ]?share|flat[- ]?mate|room[- ]?mate|house[- ]?mate|co[- ]?tenant|shared (flat|apartment)", "colocation colocataire"),
+    (r"\bfurnished\b", "logement meublé"),
+    (r"unfurnished", "logement vide"),
+    (r"notice|give up (my|the) (flat|apartment)|end (my|the) lease|terminate|leave (my|the) (flat|apartment)", "préavis congé donné par le locataire"),
+    (r"(home|renter'?s?|tenant|contents|housing) insurance", "assurance habitation"),
+    (r"rent receipt|receipt for (my |the )?rent|proof of (rent )?payment", "quittance de loyer"),
+    (r"decent|minimum size|too small|substandard|unfit|unhealthy (flat|housing)", "logement décent"),
+    (r"\blease\b|rental (contract|agreement)|tenancy", "bail d'habitation"),
+    (r"landlord|owner", "propriétaire bailleur"),
+    (r"tenant|renter", "locataire"),
+    (r"\brent\b", "loyer"),
+    (r"apprentic", "apprenti alternance Mobili-Jeune"),
+    (r"social security", "sécurité sociale"),
+    (r"health (insurance|cover|coverage)", "assurance maladie"),
+    (r"(carte )?vitale|health card", "carte Vitale"),
+    (r"\bgp\b|family doctor|general practitioner|primary (care )?doctor|referring doctor", "médecin traitant"),
+    (r"top[- ]?up|complementary (health|insurance)|mutuelle|supplementary (health|insurance)", "complémentaire santé mutuelle"),
+    (r"free (health|medical)|\bcss\b|\bcmu\b|low[- ]income (health|medical)", "complémentaire santé solidaire"),
+    (r"\behic\b|european health( insurance)? card|\bceam\b", "carte européenne d'assurance maladie CEAM"),
+    (r"reimburs|refund", "remboursement"),
+    (r"doctor|consultation|appointment|\bgp\b", "consultation médicale médecin"),
+    (r"bank account|open (an|a) account|\bbank\b", "compte bancaire"),
+    (r"refus|turned down|right to (an|a) (bank )?account", "droit au compte refus d'ouverture"),
+    (r"account (agreement|terms|contract)|bank (terms|fees)", "convention de compte"),
+    (r"financial (aid|help|support)|student aid|money help", "aides financières"),
+    (r"income tax|tax return|declare|\btax(es)?\b", "impôt sur le revenu déclarer"),
+    (r"activity bonus|in[- ]work benefit|prime d'activit", "prime d'activité"),
+    (r"\brsa\b|minimum income|welfare|basic income", "RSA revenu de solidarité active"),
+    (r"student loan|\bloan\b", "prêt étudiant garanti par l'État"),
+    (r"tuition|registration fee|enrol(l)?ment fee|university fee|\bcvec\b", "frais d'inscription CVEC"),
+    (r"enrol|register(ing)? (at|for|with) (a |the )?(university|school)|first registration|parcoursup|apply to (a |the )?university", "inscription enseignement supérieur"),
+    (r"gap year|take a year off|break (from|in) (my )?studies", "césure"),
+    (r"change (my )?(course|programme|program|major|degree)|switch (course|programme|program|major)|reorient", "réorientation"),
+    (r"student[- ]entrepreneur", "statut étudiant-entrepreneur"),
+    (r"erasmus|study abroad|exchange", "Erasmus +"),
+    (r"driv(ing|er'?s?) licen[cs]e|drive", "permis de conduire"),
+    (r"exchange (my |a |the )?(driving |driver'?s? )?licen[cs]e|swap (my )?licen[cs]e", "échange de permis de conduire"),
+]
+
+# v3 prompt rules (fixes 2 and 3), added to the end of the answer instructions when switched on.
+BRAND_RULE = (" If the question asks you to name or recommend a company, bank, product or service, say first that the "
+              "official guides do not recommend any, then give the related official information from the passages.")
+CONDITION_RULE = (" When a rule in the passages applies only in one situation (shown as 'Situation:' or in square brackets "
+                  "such as [Vous avez ...]), start that sentence with the situation, for example 'If you have ...'.")
+# Fix 2 done in code (the prompt rule made the 1.5B model invent advice, dev run 6 Dec): a question asking to
+# name a company gets a fixed first sentence, then the related official information.
+# Narrowed after the final check of 6 Dec: "what ... bank" also matched "What information must be in the agreement
+# my bank gives me?" (n08), a real question. Only questions asking to choose a company now match.
+BRAND_QUESTION = re.compile(r"\b(which|best|cheapest|recommend\w*)\b[^?]*\b(banks?|insurances?|insurers?|"
+                            r"compan(y|ies)|operators?|providers?|brands?|apps?|websites?|agenc(y|ies)|mutuelles?|carriers?)\b", re.I)
+BRAND_NOTICE = "The official guides don't recommend any specific company. Here is the related official information: "
+MARIAN_EN_FR = "Helsinki-NLP/opus-mt-en-fr"
+MARIAN_FR_EN = "Helsinki-NLP/opus-mt-fr-en"
+
 # Same word lists as app/app.py (looks_french), so the pipeline and the app agree on what "French" means.
 FRENCH_WORDS = {"le", "la", "les", "des", "du", "est", "vous", "pour", "une", "dans", "aux", "avec", "pas", "qui", "que", "sur"}
 ENGLISH_WORDS = {"the", "is", "you", "to", "and", "of", "for", "your", "in", "with", "are", "can", "must", "if", "an"}
@@ -82,6 +164,19 @@ class RAGConfig:
                                         # uses the original question.
     english_fix: str = "none"           # "none" | "prefill" (start every answer with English words) |
                                         # "retry" (re-ask when the answer is French) | "translate" (translate a French answer)
+    # v3 options (defaults = v2 behaviour)
+    translator: str = "llm"             # who translates the question into French: "llm" (the chat model) | "marian"
+                                        # (Helsinki-NLP opus-mt-en-fr, a dedicated translation model)
+    answer_translator: str = "llm"      # who translates a French answer into English: "llm" | "marian" (opus-mt-fr-en)
+    glossary: str = "off"               # "off" | "search" (official French terms added to the French query used to search)
+                                        # | "all" (also to the French query used for re-scoring)
+    k_search_fr: int = 0                # extra candidates from the embedding search with the French query
+    k_keyword: int = 0                  # extra candidates from a keyword search (BM25) on the French text
+    brand_rule: bool = False            # prompt rule: questions asking to name a company/product (fix 2)
+    condition_rule: bool = False        # prompt rule: keep the situation a rule applies to (fix 3)
+    context: str = "top_k"              # passages given to the model: "top_k" (best k_context) | "top_guide" (best
+                                        # k_context passages of the top passage's guide, the guide that is cited)
+    brand_notice: bool = False          # fixed first sentence for questions asking to name a company (fix 2)
 
     def to_json(self, path):
         with open(path, "w") as f:
@@ -163,6 +258,29 @@ class HFChatLLM:
         return self.tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 
+class MarianTranslator:
+    """Dedicated translation model (Helsinki-NLP opus-mt). Long text is translated line by line."""
+
+    def __init__(self, name=MARIAN_EN_FR, device=None):
+        import torch
+        from transformers import MarianMTModel, MarianTokenizer
+        self.torch = torch
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.tok = MarianTokenizer.from_pretrained(name)
+        self.model = MarianMTModel.from_pretrained(name).to(self.device).eval()
+
+    def __call__(self, text):
+        lines = (text or "").split("\n")
+        todo = [l for l in lines if re.search(r"[A-Za-zÀ-ÿ]{2}", l)]
+        out = {}
+        if todo:
+            batch = self.tok(todo, return_tensors="pt", padding=True, truncation=True, max_length=512).to(self.device)
+            with self.torch.no_grad():
+                gen = self.model.generate(**batch, num_beams=4, max_new_tokens=512)
+            out = dict(zip(todo, self.tok.batch_decode(gen, skip_special_tokens=True)))
+        return "\n".join(out.get(l, l) for l in lines)
+
+
 # ---------------------------------------------------------------- index
 
 @dataclass
@@ -223,14 +341,31 @@ class RAG:
         self.index, self.embedder, self.cfg = index, embedder, config
         self.reranker, self.llm = reranker, llm
         self._qfr = {}                                  # French translations of questions (query_mode)
-        if config.query_mode != "en" and llm is None:
+        self.translator_q = self.translator_a = None    # Marian models, set by the caller when used
+        self._bm25 = None
+        if config.query_mode != "en" and llm is None and config.translator == "llm":
             raise ValueError("query_mode needs the LLM to translate the question")
 
     # steps 5-7: embed the question, retrieve, optionally re-score
     def french_query(self, question):
         if question not in self._qfr:
-            self._qfr[question] = clean_translation(self.llm(QUERY_FR_SYSTEM, QUERY_FR_USER.format(q=question)), question)
+            if self.cfg.translator == "marian":
+                out = self.translator_q(question)
+            else:
+                out = self.llm(QUERY_FR_SYSTEM, QUERY_FR_USER.format(q=question))
+            self._qfr[question] = clean_translation(out, question)
         return self._qfr[question]
+
+    def french_queries(self, question):
+        """(French query for searching, French query for re-scoring), with the official terms when switched on."""
+        fr = self.french_query(question)
+        ext = with_glossary(fr, question) if self.cfg.glossary != "off" else fr
+        return ext, (ext if self.cfg.glossary == "all" else fr)
+
+    def keyword_search(self, query, k):
+        if self._bm25 is None:
+            self._bm25 = BM25([c["text"] for c in self.index.chunks])
+        return self._bm25.search(query, k)
 
     def retrieve(self, question, k=None):
         k = k or self.cfg.k_context
@@ -244,11 +379,23 @@ class RAG:
         qvec = self.embedder.encode_queries([q_search])[0]
         hits = [{"chunk": self.index.chunks[i], "retrieval_score": s, "score": s}
                 for s, i in self.index.search(qvec, max(self.cfg.k_retrieve, k))]
+        if self.cfg.k_search_fr or self.cfg.k_keyword:          # v3: extra candidates found in French
+            fr_search = self.french_queries(question)[0]
+            seen = {h["chunk"]["chunk_id"] for h in hits}
+            extra = []
+            if self.cfg.k_search_fr:
+                extra += self.index.search(self.embedder.encode_queries([fr_search])[0], self.cfg.k_search_fr)
+            if self.cfg.k_keyword:
+                extra += self.keyword_search(fr_search, self.cfg.k_keyword)
+            for s, i in extra:
+                if self.index.chunks[i]["chunk_id"] not in seen:
+                    seen.add(self.index.chunks[i]["chunk_id"])
+                    hits.append({"chunk": self.index.chunks[i], "retrieval_score": float(s), "score": float(s)})
         if self.cfg.use_reranker:
             texts = [h["chunk"]["text"] for h in hits]
             if q_rerank is None:   # "max": English and French question, best of the two per passage
                 rs = [max(a, b) for a, b in zip(self.reranker.score(question, texts),
-                                                self.reranker.score(self.french_query(question), texts))]
+                                                self.reranker.score(self.french_queries(question)[1], texts))]
             else:
                 rs = self.reranker.score(q_rerank, texts)
             for h, r in zip(hits, rs):
@@ -257,15 +404,27 @@ class RAG:
         return hits[:k]
 
     # step 9: the prompt
+    def select_context(self, ranked):
+        """The passages given to the model, from the re-scored candidates (best first)."""
+        if self.cfg.context == "top_guide" and ranked:
+            top = ranked[0]["chunk"]["fiche_id"]
+            return [h for h in ranked if h["chunk"]["fiche_id"] == top][:self.cfg.k_context]
+        return ranked[:self.cfg.k_context]
+
+    def prompt_for(self, question, hits):
+        """The prompt with the v3 rules switched on in the config (same as build_prompt when they are off)."""
+        return self.build_prompt(question, hits, brand_rule=self.cfg.brand_rule, condition_rule=self.cfg.condition_rule)
+
     @staticmethod
-    def build_prompt(question, hits):
+    def build_prompt(question, hits, brand_rule=False, condition_rule=False):
         blocks = []
         for h in hits:
             c = h["chunk"]
             situation = c["path"][len(c["title"]):].lstrip(" >") or "(general)"
             blocks.append(f"[{c['fiche_id']}] {c['title']} (updated {c['last_modified']})\n"
                           f"Situation: {situation}\n{c['body']}")
-        return "Passages:\n\n" + "\n\n".join(blocks) + f"\n\nQuestion: {question}" + ANSWER_INSTRUCTIONS
+        rules = (BRAND_RULE if brand_rule else "") + (CONDITION_RULE if condition_rule else "")
+        return "Passages:\n\n" + "\n\n".join(blocks) + f"\n\nQuestion: {question}" + ANSWER_INSTRUCTIONS + rules
 
     def _refusal(self, question, reason, hits, raw=None):
         return {"question": question, "answer": REFUSAL_TEXT, "refused": True, "reason": reason,
@@ -276,7 +435,8 @@ class RAG:
         question = (question or "").strip()
         if not question:
             return self._refusal(question, "empty_question", [])
-        hits = self.retrieve(question)
+        hits = self.retrieve(question) if self.cfg.context == "top_k" else \
+            self.select_context(self.retrieve(question, k=self.cfg.k_retrieve))
         # gate 1: nothing close enough -> refuse without calling the LLM
         if not hits or hits[0]["score"] < self.cfg.threshold:
             return self._refusal(question, "low_score", hits)
@@ -289,7 +449,7 @@ class RAG:
         return self.finalize(question, hits, raw, english_alt)
 
     def generate(self, question, hits):
-        prompt = self.build_prompt(question, hits)
+        prompt = self.prompt_for(question, hits)
         if self.cfg.english_fix == "prefill":
             return self.llm(SYSTEM_PROMPT, prompt, prefix=EN_PREFIX)
         return self.llm(SYSTEM_PROMPT, prompt)          # v1 call, unchanged
@@ -297,7 +457,9 @@ class RAG:
     def english_alternative(self, question, hits, raw):
         """Second LLM call for a French answer: re-ask in English, or translate the answer."""
         if self.cfg.english_fix == "retry":
-            return self.llm(SYSTEM_PROMPT, self.build_prompt(question, hits) + RETRY_INSTRUCTION, prefix=EN_PREFIX)
+            return self.llm(SYSTEM_PROMPT, self.prompt_for(question, hits) + RETRY_INSTRUCTION, prefix=EN_PREFIX)
+        if self.cfg.answer_translator == "marian":
+            return marian_answer(self.translator_a, raw)
         return self.llm(TRANSLATE_SYSTEM, TRANSLATE_USER.format(text=raw))
 
     def finalize(self, question, hits, raw, english_alt=None):
@@ -334,12 +496,71 @@ class RAG:
                 r = self._refusal(question, "unsupported_numbers", hits, raw)
                 r["unsupported"] = missing
                 return r
+        if self.cfg.brand_notice and BRAND_QUESTION.search(question):
+            text = BRAND_NOTICE + text
         by_id = {h["chunk"]["fiche_id"]: h["chunk"] for h in hits}
         citations = [{"id": i, "title": by_id[i]["title"], "url": by_id[i]["url"],
                       "last_modified": by_id[i]["last_modified"]} for i in cited]
         return {"question": question, "answer": text, "refused": False, "reason": None, "cited_by": cited_by,
                 "model_cited": model_cited, "english_fixed": english_alt is not None,
                 "score": hits[0]["score"], "citations": citations, "hits": _hit_summary(hits), "raw_llm": raw}
+
+
+def glossary_terms(question):
+    """Official French terms whose English pattern appears in the question (in GLOSSARY order, no repeats)."""
+    q, terms = (question or "").lower(), []
+    for pattern, fr in GLOSSARY:
+        if re.search(pattern, q) and fr not in terms:
+            terms.append(fr)
+    return terms
+
+
+def with_glossary(french_query, question):
+    terms = glossary_terms(question)
+    return french_query + (" (" + ", ".join(terms) + ")" if terms else "")
+
+
+def marian_answer(translator, raw):
+    """Translate a French answer with Marian, keeping the SOURCE line and NOT_IN_DOCS untouched."""
+    keep = [l for l in raw.split("\n") if re.match(r"\s*SOURCE\s*:", l, re.I) or NOT_IN_DOCS in l]
+    body = "\n".join(l for l in raw.split("\n") if l not in keep)
+    return "\n".join([translator(body)] + keep).strip()
+
+
+_STOP_FR = set("""le la les l un une des du de d et ou en à a au aux dans par pour sur avec sans ce cet cette ces
+se sa son ses leur leurs mon ma mes ton ta tes vous nous je tu il elle ils elles on y qui que qu quoi dont où est
+sont être été avoir ai as avez ont pas ne plus moins si comme tout tous toute toutes peut peuvent puis-je dois doit
+faire fait quel quelle quels quelles comment quand combien c s n m j t""".split())
+
+
+def _tokens(text):
+    return [w for w in re.findall(r"[a-zà-ÿ0-9]+", (text or "").lower()) if len(w) > 1 and w not in _STOP_FR]
+
+
+class BM25:
+    """Keyword search (Okapi BM25) over the chunk texts: finds exact official words such as "quittance"."""
+
+    def __init__(self, texts, k1=1.5, b=0.75):
+        import math
+        from collections import Counter
+        self.docs = [Counter(_tokens(t)) for t in texts]
+        self.len = [sum(d.values()) for d in self.docs]
+        self.avg = sum(self.len) / max(len(self.len), 1)
+        df = Counter(w for d in self.docs for w in d)
+        n = len(self.docs)
+        self.idf = {w: math.log(1 + (n - f + 0.5) / (f + 0.5)) for w, f in df.items()}
+        self.k1, self.b = k1, b
+
+    def search(self, query, k):
+        q = set(_tokens(query))
+        scores = []
+        for i, (d, L) in enumerate(zip(self.docs, self.len)):
+            s = sum(self.idf[w] * d[w] * (self.k1 + 1) / (d[w] + self.k1 * (1 - self.b + self.b * L / self.avg))
+                    for w in q if w in d)
+            if s > 0:
+                scores.append((s, i))
+        scores.sort(reverse=True)
+        return scores[:k]
 
 
 def clean_translation(out, fallback):

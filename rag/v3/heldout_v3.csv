@@ -1,0 +1,16 @@
+id,set,type,question,source_ids,key_facts,note
+n01,heldout3,answerable,I'm Italian and starting a master's in Lyon. Do I have to apply for a residence card?,F22116,do not need|don't need|not (required|necessary|obliged|mandatory|compulsory)|no need|not have to|optional|not obliged,F22116: EU student does not need a residence card but may request one
+n02,heldout3,answerable,Is there an age limit for the needs-based scholarship from the state?,F12214,\b28\b,F12214: under 28 at first application (some exceptions)
+n03,heldout3,answerable,I have a German driving licence. Do I have to swap it for a French one?,F1758,valid,F1758: can drive with an EU licence as long as it is valid; exchange only in listed cases
+n04,heldout3,answerable,I'm Belgian and coming for a two-month summer job in France. Do I need a work permit?,F13512,(do not|don't|no|not) need|not required|without (a|any) (work|residence)|no (work|residence) permit,F13512: EU national under 3 months needs neither residence permit nor work authorisation
+n05,heldout3,answerable,When I hand in my residence permit application at the prefecture I get a temporary paper. What does it allow me to do?,F15763,stay|reside|remain,F15763: the récépissé lets you stay legally while the file is examined; in some cases work
+n06,heldout3,answerable,"When I move out, what can I do if my landlord refuses to do the check-out inspection?",F33671,commissaire|bailiff|judicial officer|huissier,F33671: either party can call a commissaire de justice
+n07,heldout3,answerable,What is the difference between a simple guarantor and a joint guarantor for my flat?,F31267,(first|1st) (unpaid|missed|default)|directly|immediately|straight away|right away,F31267: caution solidaire can be called from the 1st unpaid rent without going through the tenant
+n08,heldout3,answerable,What information must be in the agreement my bank gives me when I open a current account?,F2909,fee|tarif|price|charge|cost,F2909: convention lists duration; services and their prices; communication; termination; mediation
+n09,heldout3,answerable,Can I visit Italy and Spain with my French student residence permit?,F1453,schengen|travel|circulat|move freely,F1453: a French titre de séjour allows residing in France and travelling in the Schengen area
+n10,heldout3,answerable,What does a mutuelle pay for that the regular health insurance doesn't?,F20314,remain|rest|left to pay|what is left|not (covered|reimbursed)|non-reimbursed|outstanding,F20314: pays what is left after Assurance maladie and some non-reimbursed care
+y01,heldout3,no_answer,What should I do if my bike gets stolen in France?,,,near-miss: theft guides cover the residence card only
+y02,heldout3,no_answer,Which insurance company has the cheapest renter's insurance for students?,,,near-miss + brand: F31300 covers the obligation but names no insurer
+y03,heldout3,no_answer,Is tap water safe to drink in Paris?,,,not in the guides
+y04,heldout3,no_answer,Which laptop brand is best for engineering students?,,,brand question; not in the guides
+y05,heldout3,no_answer,How do I get a refund for an online order that never arrived?,,,not in the guides

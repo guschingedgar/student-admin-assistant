@@ -13,7 +13,8 @@ from evaluate import (choose_threshold, load_dev_sets, retrieval_metrics,     # 
                       retrieval_report, run_final_test, summarize)
 from pipeline import (NOT_IN_DOCS, RAG, RAGConfig, build_index, parse_citations,  # noqa: E402
                       strip_unknown_links, unsupported_numbers, looks_french, is_soft_refusal,
-                      clean_translation)
+                      clean_translation, glossary_terms, with_glossary, BM25, marian_answer,
+                      BRAND_RULE, CONDITION_RULE)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -161,6 +162,60 @@ def test_v2(idx):
     print("v2 options ok")
 
 
+def test_v3(idx):
+    """v3 options: defaults keep v2 behaviour; each option does only its own job."""
+    # dictionary of official terms
+    assert glossary_terms("Can my landlord charge me for a rent receipt?")[0] == "quittance de loyer"
+    assert "état des lieux d'entrée" in glossary_terms("My landlord won't show up for the move-in inventory")
+    assert glossary_terms("What's the best pizza in Paris?") == []
+    assert with_glossary("Comment ?", "What's the best pizza?") == "Comment ?"
+    assert with_glossary("Reçu ?", "rent receipt") .startswith("Reçu ? (quittance de loyer")
+    # keyword search finds the exact official word
+    b = BM25(["Une quittance de loyer est gratuite", "Le dépôt de garantie", "Compte bancaire"])
+    assert b.search("relevé de loyer (quittance de loyer)", 2)[0][1] == 0 and b.search("pizza", 3) == []
+    # prompt rules only when switched on
+    hits = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0)).retrieve("dépôt de garantie")
+    plain = RAG.build_prompt("q", hits)
+    rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0))
+    assert rag.prompt_for("q", hits) == plain and BRAND_RULE not in plain
+    rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, brand_rule=True, condition_rule=True))
+    assert rag.prompt_for("q", hits) == plain + BRAND_RULE + CONDITION_RULE
+    # extra French candidates are added, never replace the English ones
+    class Tr:
+        def __call__(self, system, user, prefix=""):
+            return "dépôt de garantie ?" if "into French" in user else "ok. SOURCE: " + user.split("[", 1)[1].split("]", 1)[0]
+    class Count:
+        n = []
+        def score(self, q, texts):
+            self.n.append(len(texts)); return [0.5] * len(texts)
+    for extra, expect in [({}, 3), (dict(k_keyword=5, k_search_fr=2, glossary="search"), 4)]:
+        c = Count(); c.n = []
+        rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, k_retrieve=3, query_mode="max", use_reranker=True, **extra),
+                  reranker=c, llm=Tr())
+        rag.retrieve("deposit", k=3)
+        assert (c.n[0] == 3) if not extra else (c.n[0] >= expect), (extra, c.n)
+    # Marian answer translation keeps the SOURCE line and NOT_IN_DOCS
+    up = lambda t: t.upper()
+    assert marian_answer(up, "vous devez payer.\nSOURCE: F1") == "VOUS DEVEZ PAYER.\nSOURCE: F1"
+    # fix 2 in code: fixed first sentence only for questions asking to name a company
+    from pipeline import BRAND_QUESTION, BRAND_NOTICE
+    assert BRAND_QUESTION.search("Which online bank lets me open an account?")
+    assert not BRAND_QUESTION.search("Can I keep my student job in summer?")
+    assert not BRAND_QUESTION.search("What information must be in the agreement my bank gives me?")   # final check n08
+    llm = lambda s_, u: "You can ask the Banque de France. SOURCE: " + u.split("[", 1)[1].split("]", 1)[0]
+    on = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, brand_notice=True), llm=llm)
+    assert on.answer("Which bank is cheapest?")["answer"].startswith(BRAND_NOTICE)
+    assert not on.answer("How do I open an account?")["answer"].startswith(BRAND_NOTICE)
+    assert not RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=llm).answer("Which bank is cheapest?")["answer"].startswith(BRAND_NOTICE)
+    # fix 3: context from the top guide only
+    rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, k_retrieve=30, context="top_guide"))
+    ranked = rag.retrieve("dépôt de garantie", k=30)
+    ctx = rag.select_context(ranked)
+    assert ctx and {h["chunk"]["fiche_id"] for h in ctx} == {ranked[0]["chunk"]["fiche_id"]} and len(ctx) <= 4
+    assert RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0)).select_context(ranked) == ranked[:4]
+    print("v3 options ok")
+
+
 def test_eval(idx):
     rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("cite"))
     dev = load_dev_sets(DATA, os.path.dirname(__file__))
@@ -183,5 +238,6 @@ def test_eval(idx):
 if __name__ == "__main__":
     idx = test_gates(test_chunker())
     test_v2(idx)
+    test_v3(idx)
     test_eval(idx)
     print("ALL OK")
