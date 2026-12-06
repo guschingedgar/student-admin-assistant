@@ -34,6 +34,29 @@ ANSWER_INSTRUCTIONS = (
     f"before the passage you used. If the passages do not answer the question, write only: {NOT_IN_DOCS}")
 
 
+# English-answer fixes (v2). The 1.5B model drifts into French when it reads French passages.
+EN_PREFIX = "Here is the answer in English:\n"
+RETRY_INSTRUCTION = "\nWrite your answer in English only, not in French."
+TRANSLATE_SYSTEM = "You translate French text into English."
+QUERY_FR_SYSTEM = "You translate English into French."
+QUERY_FR_USER = "Translate this question into French. Write only the translation.\n\n{q}"
+TRANSLATE_USER = ("Translate the following text into English. Keep every number, amount, date and guide ID "
+                  "(like F1234) exactly as written. Write only the translation.\n\n{text}")
+
+# Same word lists as app/app.py (looks_french), so the pipeline and the app agree on what "French" means.
+FRENCH_WORDS = {"le", "la", "les", "des", "du", "est", "vous", "pour", "une", "dans", "aux", "avec", "pas", "qui", "que", "sur"}
+ENGLISH_WORDS = {"the", "is", "you", "to", "and", "of", "for", "your", "in", "with", "are", "can", "must", "if", "an"}
+
+# "The passages do not contain ..." written as an answer instead of NOT_IN_DOCS (test q06, app log x8).
+SOFT_REFUSAL = re.compile(
+    r"(passages?|information|sources?|documents?|context|text|guides?)\b[^.]{0,60}?\b(do(es)?n['’]?t|do(es)? not|cannot|can['’]?t)\b"
+    r"[^.]{0,40}?\b(contain|mention|provide|include|specify|address|answer|say|give|state)"
+    r"|cannot be (directly |clearly )?(derived|determined|answered|found|inferred)"
+    r"|no (specific |relevant )?information (is |was )?(provided|given|available|found)"
+    r"|not (mentioned|specified|provided|addressed|found|covered|stated) in (the|these|this) (passages?|documents?|sources?|guides?|text)",
+    re.I)
+
+
 @dataclass
 class RAGConfig:
     embedder: str = "minilm"            # key of EMBEDDERS
@@ -49,6 +72,16 @@ class RAGConfig:
                                         # "model": use the guide the model names, falling back to the top passage.
     require_citation: bool = False      # only with cite="model": refuse when the model names no retrieved guide
     check_numbers: bool = True          # gate 3: amounts and multi-digit numbers in the answer must appear in the passages
+    # v2 options (defaults = v1 behaviour, so the v1 test run stays reproducible)
+    gate3_include_headers: bool = False # gate 3 also reads the passage labels shown to the model (title, update date)
+    gate3_number_formats: bool = False  # gate 3 reads French numbers ("5 405", "4,50") and English ones ("5,405", "4.50")
+    detect_soft_refusal: bool = False   # an answer that opens by saying the passages don't answer counts as a refusal
+    query_mode: str = "en"              # "en" | "fr_rerank" (re-score with a French translation of the question) |
+                                        # "fr_both" (search and re-score with it) | "max" (re-score each passage with the
+                                        # question AND its French translation, keep the higher score). The answer always
+                                        # uses the original question.
+    english_fix: str = "none"           # "none" | "prefill" (start every answer with English words) |
+                                        # "retry" (re-ask when the answer is French) | "translate" (translate a French answer)
 
     def to_json(self, path):
         with open(path, "w") as f:
@@ -119,9 +152,10 @@ class HFChatLLM:
         dtype = torch.float16 if self.device == "cuda" else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(name, torch_dtype=dtype).to(self.device)
 
-    def __call__(self, system, user):
+    def __call__(self, system, user, prefix=""):
+        """prefix: text the answer is forced to start with (not returned)."""
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        text = self.tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
+        text = self.tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False) + prefix
         inputs = self.tok(text, return_tensors="pt").to(self.device)
         with self.torch.no_grad():
             out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False,
@@ -188,15 +222,35 @@ class RAG:
             raise ValueError("config.use_reranker is True but no reranker was given")
         self.index, self.embedder, self.cfg = index, embedder, config
         self.reranker, self.llm = reranker, llm
+        self._qfr = {}                                  # French translations of questions (query_mode)
+        if config.query_mode != "en" and llm is None:
+            raise ValueError("query_mode needs the LLM to translate the question")
 
     # steps 5-7: embed the question, retrieve, optionally re-score
+    def french_query(self, question):
+        if question not in self._qfr:
+            self._qfr[question] = clean_translation(self.llm(QUERY_FR_SYSTEM, QUERY_FR_USER.format(q=question)), question)
+        return self._qfr[question]
+
     def retrieve(self, question, k=None):
         k = k or self.cfg.k_context
-        qvec = self.embedder.encode_queries([question])[0]
+        q_search = q_rerank = question
+        if self.cfg.query_mode != "en":
+            q_rerank = self.french_query(question)
+            if self.cfg.query_mode == "fr_both":
+                q_search = q_rerank
+            elif self.cfg.query_mode == "max":
+                q_rerank = None
+        qvec = self.embedder.encode_queries([q_search])[0]
         hits = [{"chunk": self.index.chunks[i], "retrieval_score": s, "score": s}
                 for s, i in self.index.search(qvec, max(self.cfg.k_retrieve, k))]
         if self.cfg.use_reranker:
-            rs = self.reranker.score(question, [h["chunk"]["text"] for h in hits])
+            texts = [h["chunk"]["text"] for h in hits]
+            if q_rerank is None:   # "max": English and French question, best of the two per passage
+                rs = [max(a, b) for a, b in zip(self.reranker.score(question, texts),
+                                                self.reranker.score(self.french_query(question), texts))]
+            else:
+                rs = self.reranker.score(q_rerank, texts)
             for h, r in zip(hits, rs):
                 h["score"] = r
             hits.sort(key=lambda h: h["score"], reverse=True)
@@ -228,13 +282,42 @@ class RAG:
             return self._refusal(question, "low_score", hits)
         if self.llm is None:
             raise ValueError("No LLM loaded (use retrieve() for retrieval-only experiments)")
-        raw = self.llm(SYSTEM_PROMPT, self.build_prompt(question, hits))
+        raw = self.generate(question, hits)
+        english_alt = None
+        if self.cfg.english_fix in ("retry", "translate") and looks_french(clean_answer(raw, hits)):
+            english_alt = self.english_alternative(question, hits, raw)
+        return self.finalize(question, hits, raw, english_alt)
+
+    def generate(self, question, hits):
+        prompt = self.build_prompt(question, hits)
+        if self.cfg.english_fix == "prefill":
+            return self.llm(SYSTEM_PROMPT, prompt, prefix=EN_PREFIX)
+        return self.llm(SYSTEM_PROMPT, prompt)          # v1 call, unchanged
+
+    def english_alternative(self, question, hits, raw):
+        """Second LLM call for a French answer: re-ask in English, or translate the answer."""
+        if self.cfg.english_fix == "retry":
+            return self.llm(SYSTEM_PROMPT, self.build_prompt(question, hits) + RETRY_INSTRUCTION, prefix=EN_PREFIX)
+        return self.llm(TRANSLATE_SYSTEM, TRANSLATE_USER.format(text=raw))
+
+    def finalize(self, question, hits, raw, english_alt=None):
+        """Gates 2 and 3, citation and clean-up on the model output. No model call: the evaluation reuses it
+        on stored outputs. english_alt: the retry or translation of a French answer, if one was made."""
+        if english_alt is not None:
+            raw_used = english_alt
+            if self.cfg.english_fix == "translate" and NOT_IN_DOCS in raw.upper().replace(" ", "_") \
+                    and NOT_IN_DOCS not in english_alt.upper().replace(" ", "_"):
+                raw_used = english_alt + "\n" + NOT_IN_DOCS      # a translation keeps the model's own refusal
+        else:
+            raw_used = raw
         # gate 2: the model says the passages don't answer. It sometimes appends NOT_IN_DOCS after a real
         # answer (dev run): that counts as an answer and the marker is dropped.
-        cited, text = parse_citations(raw, hits)
+        cited, text = parse_citations(raw_used, hits)
         text = re.sub(r"\s*" + NOT_IN_DOCS + r"\.?", " ", text, flags=re.I).strip()
-        if NOT_IN_DOCS in raw.upper().replace(" ", "_") and len(text) < 40:
+        if NOT_IN_DOCS in raw_used.upper().replace(" ", "_") and len(text) < 40:
             return self._refusal(question, "llm_refused", hits, raw)
+        if self.cfg.detect_soft_refusal and is_soft_refusal(text):
+            return self._refusal(question, "llm_soft_refusal", hits, raw)
         text = strip_unknown_links(text, hits)
         model_cited, top = cited, hits[0]["chunk"]["fiche_id"]
         if self.cfg.cite == "model":
@@ -245,7 +328,8 @@ class RAG:
             cited, cited_by = [top], "retrieval"
         # gate 3: figures the passages do not contain are probably invented
         if self.cfg.check_numbers:
-            missing = unsupported_numbers(text, hits)
+            missing = unsupported_numbers(text, hits, include_headers=self.cfg.gate3_include_headers,
+                                          number_formats=self.cfg.gate3_number_formats)
             if missing:
                 r = self._refusal(question, "unsupported_numbers", hits, raw)
                 r["unsupported"] = missing
@@ -254,8 +338,35 @@ class RAG:
         citations = [{"id": i, "title": by_id[i]["title"], "url": by_id[i]["url"],
                       "last_modified": by_id[i]["last_modified"]} for i in cited]
         return {"question": question, "answer": text, "refused": False, "reason": None, "cited_by": cited_by,
-                "model_cited": model_cited,
+                "model_cited": model_cited, "english_fixed": english_alt is not None,
                 "score": hits[0]["score"], "citations": citations, "hits": _hit_summary(hits), "raw_llm": raw}
+
+
+def clean_translation(out, fallback):
+    """The French question from the model's reply. It sometimes writes "D'accord, voici la traduction :" first,
+    or wraps the question in quotes: keep the line that looks like the question."""
+    lines = [l.strip().strip('"«»“”').strip() for l in (out or "").split("\n") if l.strip()]
+    lines = [l for l in lines if not re.search(r"(?i)traduction|translation|voici", l) or "?" in l]
+    questions = [l for l in lines if "?" in l]
+    return (questions or lines or [fallback])[0]
+
+
+def looks_french(text):
+    words = re.findall(r"[a-zà-ÿ]+", (text or "").lower())
+    french, english = sum(w in FRENCH_WORDS for w in words), sum(w in ENGLISH_WORDS for w in words)
+    return french >= 3 and french > english
+
+
+def clean_answer(raw, hits):
+    """The answer text as shown, before the gates (used to decide whether it is French)."""
+    return re.sub(r"\s*" + NOT_IN_DOCS + r"\.?", " ", parse_citations(raw, hits)[1], flags=re.I).strip()
+
+
+def is_soft_refusal(text):
+    """True when the answer OPENS by saying the passages don't answer (first sentence). A later sentence such
+    as "the passages don't mention summer, but the limit is 964 hours a year" keeps a real answer."""
+    first = re.split(r"(?<=[.!?])\s+", text.strip(), maxsplit=1)[0]
+    return bool(SOFT_REFUSAL.search(first))
 
 
 def parse_citations(raw, hits):
@@ -291,14 +402,42 @@ def _norm(n):
     return n[:-3] if n.endswith(".00") else n
 
 
-def unsupported_numbers(answer, hits):
+def _fr_numbers(text):
+    """Numbers as written in the French passages: space (or narrow space) between thousands, comma for decimals."""
+    text = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))", "", text)          # 5 405 -> 5405, 1 144,21 -> 1144,21
+    return {_norm(n) for n in re.findall(r"\d+(?:,\d+)?", text)}
+
+
+def _en_number(n):
+    """A number as the English answer writes it: comma before 3 digits = thousands, dot = decimals."""
+    n = re.sub(r",(?=\d{3}(?!\d))", "", n)                                     # 5,405 -> 5405, 1,144.21 -> 1144.21
+    return _norm(n)
+
+
+def unsupported_numbers(answer, hits, include_headers=False, number_formats=False):
     """Figures in the answer that none of the passages contain: amounts (any size, must match an amount in the
     passages) and other numbers with 3+ digits or decimals. A cheap check against invented figures; small
     integers ("2 months") are too common to test this way."""
-    context = " ".join(h["chunk"]["text"] for h in hits).replace("\u202f", " ").replace("\xa0", " ")
+    parts = [h["chunk"]["text"] for h in hits]
+    if include_headers:   # the label the model sees above each passage: "[F675] title (updated 2023-03-21)"
+        parts += [f"{h['chunk']['fiche_id']} {h['chunk']['title']} {h['chunk']['last_modified']}" for h in hits]
+    context = " ".join(parts).replace("\u202f", " ").replace("\xa0", " ")
     ctx_nums = {_norm(n) for n in _NUM.findall(context)} | {_norm(n.replace(".", "")) for n in _NUM.findall(context)}
     ctx_amounts = {_norm(a or b) for a, b in _AMOUNT.findall(context)}
     answer = re.sub(r"\bF\d+\b", "", answer)                                    # guide IDs are not figures
+    if number_formats:
+        ctx_nums |= _fr_numbers(context)
+        joined = re.sub(r"(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))", "", context)   # amounts written "5 405 €"
+        ctx_amounts |= {_norm(a or b) for a, b in re.findall(
+            r"(?:€\s*(\d+(?:,\d+)?)|(\d+(?:,\d+)?)\s*(?:€|euros?\b|EUR\b))", joined, re.I)}
+        en = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?")
+        amounts = {_en_number(a or b) for a, b in re.findall(
+            r"(?:€\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)|(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:€|euros?\b|EUR\b))",
+            answer, re.I)}
+        others = {_en_number(n) for n in en.findall(answer)
+                  if len(re.sub(r"\D", "", n.split(".")[0])) >= 3 or "." in n} - amounts
+        missing = {a for a in amounts if a not in ctx_amounts} | {n for n in others if n not in ctx_nums}
+        return sorted(missing)
     amounts = {_norm(a or b) for a, b in _AMOUNT.findall(answer)}
     others = {_norm(n) for n in _NUM.findall(answer)
               if len(n.replace(",", "").replace(".", "")) >= 3 or re.search(r"[.,]\d", n)} - amounts

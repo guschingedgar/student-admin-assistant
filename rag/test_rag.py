@@ -12,7 +12,8 @@ from chunking import chunk_corpus, load_corpus, sections_with_paths          # n
 from evaluate import (choose_threshold, load_dev_sets, retrieval_metrics,     # noqa: E402
                       retrieval_report, run_final_test, summarize)
 from pipeline import (NOT_IN_DOCS, RAG, RAGConfig, build_index, parse_citations,  # noqa: E402
-                      strip_unknown_links, unsupported_numbers)
+                      strip_unknown_links, unsupported_numbers, looks_french, is_soft_refusal,
+                      clean_translation)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -107,6 +108,59 @@ def test_gates(chunks):
     return idx
 
 
+def test_v2(idx):
+    """v2 options: defaults keep v1 behaviour; each option does only its own job."""
+    # French detection (same rule as the app)
+    assert looks_french("Vous devez demander la carte de séjour dans les délais pour le titre.")
+    assert not looks_french("You must apply for the residence permit (titre de séjour) in time.")
+    # soft refusal only when the answer OPENS by saying the passages don't answer
+    assert is_soft_refusal("The passages do not contain specific details about this. Therefore it cannot be derived.")
+    assert is_soft_refusal("The answer cannot be directly derived from these passages alone.")
+    assert not is_soft_refusal("The limit is 964 hours a year. The passages do not mention a summer exception.")
+    assert not is_soft_refusal("Yes, each flatmate must be insured against rental risks.")
+    # gate 3 sees the passage label only with the option on
+    hit = [{"chunk": {"fiche_id": "F675", "title": "Sécurité sociale", "last_modified": "2023-03-21", "text": "pas de date ici"}}]
+    assert unsupported_numbers("Guide F675 (updated 2023-03-21).", hit) == ["2023"]
+    assert unsupported_numbers("Guide F675 (updated 2023-03-21).", hit, include_headers=True) == []
+    q = "Quel est le délai pour rendre le dépôt de garantie ?"
+    first_id = lambda user: user.split("[", 1)[1].split("]", 1)[0]
+    class FrenchLLM:
+        def __call__(self, system, user, prefix=""):
+            if "Translate" in user:
+                return "You must return the deposit within the time limit."
+            return ("Here: you must return it." if prefix else
+                    "Vous devez rendre le dépôt de garantie dans le délai pour le locataire.") + " SOURCE: " + first_id(user)
+    for fix, expect in [("none", True), ("translate", False), ("retry", False), ("prefill", False)]:
+        r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, english_fix=fix), llm=FrenchLLM()).answer(q)
+        assert not r["refused"] and looks_french(r["answer"]) == expect, (fix, r["answer"])
+    r = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0, detect_soft_refusal=True),
+            llm=lambda s, u: "The passages do not mention this. SOURCE: " + first_id(u)).answer(q)
+    assert r["refused"] and r["reason"] == "llm_soft_refusal"
+    # number formats: French passages vs English answers
+    fr = [{"chunk": {"fiche_id": "F1228", "title": "Impôt", "last_modified": "2026-01-01",
+                     "text": "abattement maximal égal à 5\u202f405 € ; 4,50 € par heure ; revenu supérieur à 1 144,21 €"}}]
+    good = "Up to 5,405 euros, 4.50 euros an hour, and more than €1,144.21."
+    assert unsupported_numbers(good, fr) != []                                   # v1 reading: false alarm
+    assert unsupported_numbers(good, fr, number_formats=True) == []
+    assert unsupported_numbers("Up to 6,405 euros or 4.80 an hour.", fr, number_formats=True) == ["4.80", "6405"]
+    assert unsupported_numbers("A meal costs 1 euro.", fr, number_formats=True) == ["1"]
+    # French version of the question: skip the model's chatter
+    assert clean_translation("D'accord, voici la traduction en français :\n\nComment dure la carte ?", "q") == "Comment dure la carte ?"
+    assert clean_translation('"Puis-je travailler l\'été ?"', "q") == "Puis-je travailler l'été ?"
+    assert clean_translation("", "fallback") == "fallback"
+    # "max": a passage keeps the better of its English and French scores
+    class TwoScores:
+        def score(self, q, texts):
+            return [0.9 if q.startswith("FR") else 0.1 for _ in texts]
+    class Tr:
+        def __call__(self, system, user, prefix=""):
+            return "FR question ?" if "into French" in user else "ok. SOURCE: " + user.split("[", 1)[1].split("]", 1)[0]
+    idx_r = idx
+    rag = RAG(idx_r, HashEmbedder(), RAGConfig(threshold=0.5, use_reranker=True, query_mode="max"), reranker=TwoScores(), llm=Tr())
+    assert rag.retrieve("q")[0]["score"] == 0.9 and not rag.answer("q")["refused"]
+    print("v2 options ok")
+
+
 def test_eval(idx):
     rag = RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0), llm=FakeLLM("cite"))
     dev = load_dev_sets(DATA, os.path.dirname(__file__))
@@ -127,5 +181,7 @@ def test_eval(idx):
 
 
 if __name__ == "__main__":
-    test_eval(test_gates(test_chunker()))
+    idx = test_gates(test_chunker())
+    test_v2(idx)
+    test_eval(idx)
     print("ALL OK")
