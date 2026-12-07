@@ -1,6 +1,8 @@
 # Live check of the Hugging Face Space (5 Dec 2026)
 
 Space: https://huggingface.co/spaces/jawadmallat/student-admin-assistant (ZeroGPU, app commit `e02239d`).
+**A second check after RAG v3 and the classifier's off-topic check (7 Dec 2026) is at the end.**
+
 Afterwards (commit `7e9395a`) the GPU time reserved per answer went from 30 s to 15 s and a log-in hint was added. s01, s03, s06 and s12 were run again logged in on that version: same answers, 2.7 to 8.2 s, no duration warnings.
 The 18 inputs and their expected results were written before the Space existed. Each was run once. Times are the full round trip from a laptop through the Space's public API, unless marked as a phone test.
 
@@ -59,3 +61,36 @@ What we found about why (5 Dec 2026):
 - **Time is checked against the requested duration.** The `spaces` code compares the requested duration with what is left before starting a call; on this GPU type the request is multiplied by 1.5, so our 30 s becomes 45 s.
 
 So a logged-out visitor may get only a handful of answers, fewer on a shared network such as a campus. Logged-in visitors (a free Hugging Face account) have their own, larger allowance. When the limit is reached, the Ask tab says so and suggests logging in; the Classify tab keeps working.
+
+## Second check: RAG v3 and the off-topic check (7 Dec 2026)
+
+Space at app commit `5f4b85b` (merged into `app` as `90765ae`): Victor's RAG v3 settings (`rag/config.json`, see `rag/v2/README.md` and `rag/v3/README.md`) and Adem's off-topic check in the classifier. The same 18 inputs, each run once, laptop **logged in as the Space owner** (19:05). Times are the full round trip; GPU times are from the Space logs. Verdicts were written by the AI assistant (Claude) against the guide text and **still need a person's check**.
+
+GPU time per answer: 2.8 to 5.5 s for answers, 0.8 to 1.2 s for refusals, under the 15 s reserved. No errors and no duration warnings.
+
+| ID | Time | Result (v3) | Change from 5 Dec | Verdict |
+|---|---|---|---|---|
+| s01 | 6.6 s | Yes, within 3 months, 100 euros; VLS-TS valid 4 to 12 months. Cites F2231 | Same content | Correct |
+| s02 | 1.8 s | Refused; category Unclear (no Service-Public link) | Category was Money & Banking | Correct refusal |
+| s03 | 6.8 s | **In English now**: apply as soon as you move in, each flatmate applies, first payment about 2 months later, a hotline. Cites F1563 | Was in French | Partial: English and from the guide, but does not say where to apply (CAF) |
+| s04 | 3.4 s | "Yes, … you can work up to 964 hours per year". Cites F2713 | Was wrongly refused | Partial: gives the 964-hour limit but opens with "Yes" to "without a limit", and adds a wrong "student visa for mobility" condition |
+| s05 | 7.8 s | Answered from the flat-share insurance guide (F21478) and a CROUS deposit, then says the answer "cannot be found directly within these passages" | Was refused | **Wrong**: no guide covers CROUS rooms; the model says so itself in its last paragraph |
+| s06 | 8.4 s | ID and proof of address, then two items from the "right to an account" procedure (a refusal letter from another bank). Cites F2413 | Different mistakes | **Partial**: first two items right; the last two only apply after a bank has refused you |
+| s07 | 8.0 s | "No, you cannot use your French student visa to travel to the United Kingdom…", citing a health-insurance guide (F12859) | Was correctly refused | **Wrong**: not in the guides, wrong citation, invented reasoning |
+| s08 | 1.8 s | Refused; Unclear | Same | Correct refusal |
+| s09 | 1.5 s | Refused; Unclear | Same | Correct refusal |
+| s10 | 0.9 s | "Please type a question." | Same | Correct |
+| s11 | 0.9 s | Asked to shorten | Same | Correct |
+| s12 | 5.2 s | **In English now**: online within 3 months, €100; validity "from four to one year". Cites F2231 | Was in French | Correct, one garbled phrase (4 months to 1 year) |
+| s13 | 1.8 s | Refused; Unclear | Same | Correct: no false claim |
+| s14 | 1.5 s | Refused; Unclear | Same | Correct refusal |
+| c01 | 0.9 s | Work & Internships (0.85) | Same | Correct |
+| c02 | 0.9 s | Health (0.52) | Same | Correct |
+| c03 | 0.8 s | **Unclear**: off-topic score 0.77; best guess Housing | Was Housing (0.55) | Correct now |
+| c04 | 0.8 s | "Please type a question." | Same | Correct |
+
+Summary of the change:
+- Fixed: French answers (s03, s12 now in English), the summer-job refusal (s04 now answered, partly right), the pizza question (now Unclear).
+- Worse: two questions the v1 settings refused are now answered wrongly (s05, s07): v3 answers more questions, and these two wrongly. s07 cites an unrelated guide.
+- Unchanged: off-topic, manipulative, empty and too-long inputs are handled as before.
+- These are 18 inputs, not an evaluation score. Victor's v3 checks on new questions are in `rag/v3/README.md`.
