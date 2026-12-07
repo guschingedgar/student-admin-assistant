@@ -20,6 +20,8 @@ FILES = [
     "rag/index/vectors.npy",
     "classifier/inference.py",
     "classifier/rejection.json",
+    "classifier/unclear_train.csv",
+    "data/labelled_questions.csv",
 ]
 GITHUB = "https://github.com/guschingedgar/student-admin-assistant"
 README = f"""---

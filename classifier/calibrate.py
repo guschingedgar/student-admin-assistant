@@ -96,7 +96,14 @@ config = {
     "threshold": best_threshold,
     "selected_on": "57 validation questions and 20 separate unclear development questions",
 }
-with (ROOT / "classifier" / "rejection.json").open(
+config_path = ROOT / "classifier" / "rejection.json"
+if config_path.exists():
+    with config_path.open(encoding="utf-8") as file:
+        previous = json.load(file)
+    for key in ("gate_threshold", "gate_selected_on"):
+        if key in previous:
+            config[key] = previous[key]
+with config_path.open(
     "w", encoding="utf-8"
 ) as file:
     json.dump(config, file, indent=2)

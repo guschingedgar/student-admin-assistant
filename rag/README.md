@@ -43,7 +43,7 @@ sources = [format_citation(c) for c in r["citations"]]
 
 ## Results (run of 22 Nov 2026, Colab T4)
 
-Frozen config: `rag/config.json` (also `rag/results/frozen_config.json`); code used: `rag/results/pipeline_used.py` (identical to `pipeline.py`).
+Frozen v1 config: `rag/results/frozen_config.json`; code used: `rag/results/pipeline_used.py`. Since December, `rag/config.json` holds the **v3** settings used by the app (v2: fixes for French answers and wrongly refused questions, see [`v2/README.md`](v2/README.md); v3: official-term dictionary, keyword search and a fixed sentence for "which company" questions, see [`v3/README.md`](v3/README.md)); with the v1 config, `pipeline.py` still reproduces the 20 stored test results. Re-running `RAG_pipeline.ipynb` rewrites `rag/config.json` with v1 settings.
 
 ### Choices made on dev data
 | Choice | Result | Decision |
