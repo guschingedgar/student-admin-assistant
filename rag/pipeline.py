@@ -40,6 +40,8 @@ RETRY_INSTRUCTION = "\nWrite your answer in English only, not in French."
 TRANSLATE_SYSTEM = "You translate French text into English."
 QUERY_FR_SYSTEM = "You translate English into French."
 QUERY_FR_USER = "Translate this question into French. Write only the translation.\n\n{q}"
+QUERY_FR_HINT_USER = ("Translate this question into French. Where they fit, use these official French terms: {terms}. "
+                      "Write only the translation.\n\n{q}")
 TRANSLATE_USER = ("Translate the following text into English. Keep every number, amount, date and guide ID "
                   "(like F1234) exactly as written. Write only the translation.\n\n{text}")
 
@@ -110,6 +112,15 @@ GLOSSARY = [
     (r"exchange (my |a |the )?(driving |driver'?s? )?licen[cs]e|swap (my )?licen[cs]e", "échange de permis de conduire"),
 ]
 
+GLOSSARY_V3 = list(GLOSSARY)
+# v4: EU/EEA/Swiss nationalities and countries point to the "européen" guides (a German licence, a Portuguese student).
+EU_NATIONS = ("austria|austrian|belgi(um|an)|bulgaria|croatia|cyprus|cypriot|czech|denmark|danish|estonia|finland|finnish|germany|"
+              "german|greece|greek|hungary|hungarian|ireland|irish|italy|italian|latvia|lithuania|luxembourg|malta|maltese|"
+              "netherlands|dutch|poland|polish|portugal|portuguese|romania|slovakia|slovak|slovenia|spain|spanish|sweden|swedish|"
+              "iceland|liechtenstein|norway|norwegian|switzerland|swiss")
+GLOSSARY_V4 = GLOSSARY_V3 + [(r"\b(" + EU_NATIONS + r")\b", "européen UE EEE")]
+GLOSSARIES = {3: GLOSSARY_V3, 4: GLOSSARY_V4}
+
 # v3 prompt rules (fixes 2 and 3), added to the end of the answer instructions when switched on.
 BRAND_RULE = (" If the question asks you to name or recommend a company, bank, product or service, say first that the "
               "official guides do not recommend any, then give the related official information from the passages.")
@@ -177,6 +188,12 @@ class RAGConfig:
     context: str = "top_k"              # passages given to the model: "top_k" (best k_context) | "top_guide" (best
                                         # k_context passages of the top passage's guide, the guide that is cited)
     brand_notice: bool = False          # fixed first sentence for questions asking to name a company (fix 2)
+    # v4 options (fix 1 on unseen questions; defaults = v3 behaviour)
+    glossary_version: int = 3           # 3: v3 dictionary | 4: + EU/EEA nationalities and countries
+    glossary_hint: bool = False         # give the official terms to the translator, inside the translation prompt
+    rerank_en_titles: bool = False      # re-score passages with their English section headings ("path_en") in front
+    rerank_en_passages: bool = False    # also re-score with the English question against the passage translated into
+                                        # English ("text_en", translate_passages.py); a passage keeps its best score
 
     def to_json(self, path):
         with open(path, "w") as f:
@@ -351,6 +368,9 @@ class RAG:
         if question not in self._qfr:
             if self.cfg.translator == "marian":
                 out = self.translator_q(question)
+            elif self.cfg.glossary_hint and glossary_terms(question, self.cfg.glossary_version):
+                terms = "; ".join(glossary_terms(question, self.cfg.glossary_version))
+                out = self.llm(QUERY_FR_SYSTEM, QUERY_FR_HINT_USER.format(q=question, terms=terms))
             else:
                 out = self.llm(QUERY_FR_SYSTEM, QUERY_FR_USER.format(q=question))
             self._qfr[question] = clean_translation(out, question)
@@ -359,7 +379,7 @@ class RAG:
     def french_queries(self, question):
         """(French query for searching, French query for re-scoring), with the official terms when switched on."""
         fr = self.french_query(question)
-        ext = with_glossary(fr, question) if self.cfg.glossary != "off" else fr
+        ext = with_glossary(fr, question, self.cfg.glossary_version) if self.cfg.glossary != "off" else fr
         return ext, (ext if self.cfg.glossary == "all" else fr)
 
     def keyword_search(self, query, k):
@@ -392,12 +412,14 @@ class RAG:
                     seen.add(self.index.chunks[i]["chunk_id"])
                     hits.append({"chunk": self.index.chunks[i], "retrieval_score": float(s), "score": float(s)})
         if self.cfg.use_reranker:
-            texts = [h["chunk"]["text"] for h in hits]
+            texts = [rerank_text(h["chunk"], self.cfg.rerank_en_titles) for h in hits]
             if q_rerank is None:   # "max": English and French question, best of the two per passage
                 rs = [max(a, b) for a, b in zip(self.reranker.score(question, texts),
                                                 self.reranker.score(self.french_queries(question)[1], texts))]
             else:
                 rs = self.reranker.score(q_rerank, texts)
+            if self.cfg.rerank_en_passages:
+                rs = [max(a, b) for a, b in zip(rs, self.reranker.score(question, [h["chunk"]["text_en"] for h in hits]))]
             for h, r in zip(hits, rs):
                 h["score"] = r
             hits.sort(key=lambda h: h["score"], reverse=True)
@@ -506,17 +528,24 @@ class RAG:
                 "score": hits[0]["score"], "citations": citations, "hits": _hit_summary(hits), "raw_llm": raw}
 
 
-def glossary_terms(question):
-    """Official French terms whose English pattern appears in the question (in GLOSSARY order, no repeats)."""
+def rerank_text(chunk, en_titles=False):
+    """Passage text read by the re-scorer; with en_titles, its English section headings go first."""
+    if en_titles and chunk.get("path_en"):
+        return chunk["path_en"] + "\n" + chunk["text"]
+    return chunk["text"]
+
+
+def glossary_terms(question, version=3):
+    """Official French terms whose English pattern appears in the question (in dictionary order, no repeats)."""
     q, terms = (question or "").lower(), []
-    for pattern, fr in GLOSSARY:
+    for pattern, fr in GLOSSARIES[version]:
         if re.search(pattern, q) and fr not in terms:
             terms.append(fr)
     return terms
 
 
-def with_glossary(french_query, question):
-    terms = glossary_terms(question)
+def with_glossary(french_query, question, version=3):
+    terms = glossary_terms(question, version)
     return french_query + (" (" + ", ".join(terms) + ")" if terms else "")
 
 

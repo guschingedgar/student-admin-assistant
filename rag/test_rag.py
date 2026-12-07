@@ -213,6 +213,14 @@ def test_v3(idx):
     ctx = rag.select_context(ranked)
     assert ctx and {h["chunk"]["fiche_id"] for h in ctx} == {ranked[0]["chunk"]["fiche_id"]} and len(ctx) <= 4
     assert RAG(idx, HashEmbedder(), RAGConfig(threshold=0.0)).select_context(ranked) == ranked[:4]
+    # v4: English translations of the passages, best score kept
+    class ByText:
+        def score(self, q, texts):
+            return [0.9 if t.startswith("EN ") else 0.1 for t in texts]
+    idx_en = type(idx)(**{**idx.__dict__, "chunks": [{**c, "text_en": "EN " + c["text"]} for c in idx.chunks]})
+    on = RAG(idx_en, HashEmbedder(), RAGConfig(threshold=0.0, use_reranker=True, rerank_en_passages=True), reranker=ByText())
+    off = RAG(idx_en, HashEmbedder(), RAGConfig(threshold=0.0, use_reranker=True), reranker=ByText())
+    assert on.retrieve("q")[0]["score"] == 0.9 and off.retrieve("q")[0]["score"] == 0.1
     print("v3 options ok")
 
 

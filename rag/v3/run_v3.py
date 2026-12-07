@@ -24,8 +24,10 @@ VARIANTS = {"base": (False, False), "brand": (True, False), "cond": (False, True
 
 def questions(sets):
     rows = load_questions(sets)
-    if "heldout3" in sets:
-        for r in csv.DictReader(open(os.path.join(HERE, "heldout_v3.csv"), encoding="utf-8")):
+    for name, file in (("heldout3", "heldout_v3.csv"), ("heldout4", "heldout_v4.csv")):
+        if name not in sets:
+            continue
+        for r in csv.DictReader(open(os.path.join(HERE, file), encoding="utf-8")):
             rows.append({"id": r["id"], "set": r["set"], "type": r["type"], "question": r["question"],
                          "sources": [s.strip() for s in r["source_ids"].split(";") if s.strip()]})
     return rows

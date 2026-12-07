@@ -66,3 +66,42 @@ set is no longer a good estimate of real accuracy.
 Files: `runs/retr_dev.jsonl` (retrieval experiment), `runs/gen_dev_A.jsonl` (model × prompt variants),
 `runs/gen_dev_C.jsonl` (cited-guide passages), `runs/heldout3_v3.jsonl` (final check, v3). The v2 run of the final
 check stayed in the Colab session (the browser blocked a second download); its per-question results are summarised above.
+
+# Fix 1, second round (7 Dec): does it hold on unseen questions?
+
+Goal: make fix 1 work on questions it was not tuned on. The 6 Dec final-check questions became practice data (77
+practice questions in total), and **15 new questions** (`heldout_v4.csv`, 10 guides never used before) were written
+and frozen (sha256 59dfcc4f…) before any experiment of this round.
+
+Why fix 1 did little on the 6 Dec questions: the score that decides answer/refuse uses the 1.5B model's French
+translation of the question, which misses official words ("passeport de résident" for *carte de séjour*, "garantie
+jointe" for *caution solidaire*); the dictionary only fed the search.
+
+| Tried (all 77 practice questions) | right guide used & above cut-off | no-answer refused | separation (AUC) | kept? |
+|---|---|---|---|---|
+| v3 (reference) | 39/45 | 31/32 | 0.974 | — |
+| EU/EEA nationalities in the dictionary | 39/45 | 31/32 | 0.974 | no: no effect |
+| Dictionary terms given to the translator as hints | 40/45 | 30/32 | 0.963 | no: translator sometimes translates the instructions |
+| English section headings (`add_english_paths.py`) in front of passages | 38/45 | 31/32 | 0.977 | no |
+| **Passages translated into English once (`translate_passages.py`), English question also scored against them, cut-off 0.15** | **42/45** | 30/32 | 0.979 | best retrieval |
+
+End to end (answers read by hand, `compare_dev_v4.py`), the English-passage version answered 3 more practice
+questions but several of them wrongly (a Belgian student told he needs a work authorisation; "you cannot visit Italy
+with a French residence permit"; deposit "2 months" for an unfurnished flat), where v3 refused or was right.
+A refusal is safer than a wrong answer, so **v3's settings were kept** (`rerank_en_passages` stays off).
+
+Final check on the 15 new questions, run once (`compare_heldout4.py`):
+
+| | right guide in passages | answered | correct (auto) | no-answer OK | retrieval (T4) |
+|---|---|---|---|---|---|
+| v3 (kept) | 9/10 | 9/10 | 7/10 | 4/5 | 5.5 s |
+| v4 (English passages) | 9/10 | 9/10 | 7/10 | 4/5 | 7.8 s |
+
+By hand: same answers except m02 (v4 gives the 4-month/2-month window correctly, v3 garbles it). Both wrongly say a
+residence card is compulsory for a Portuguese citizen (m03) and that no long-stay visa is needed (m09), both answer
+the CROUS-furniture question (k05), both refuse m06 (score 0.012). On these new questions v3 already finds the right
+guide for 9/10: what is left is mostly the 1.5B model misreading correct passages.
+
+Files: `passages_en.jsonl` (English headings and passages, to merge into `chunks.jsonl` as `path_en`/`text_en` if
+`rerank_en_passages` is ever switched on), `runs/retr_v4.jsonl`, `runs/retr_v5.jsonl`, `runs/gen_v4_dev.jsonl`,
+`runs/heldout4_v3.jsonl`, `runs/heldout4_v4.jsonl`; `check_v1_reproduces.py` (v1 still 20/20).

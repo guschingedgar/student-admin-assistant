@@ -14,8 +14,10 @@ from pipeline import RAG, RAGConfig, RAGIndex, looks_french
 import score_v2 as S2
 
 KEYS = dict(S2.KEYS)
-for r in csv.DictReader(open(os.path.join(HERE, "heldout_v3.csv"), encoding="utf-8")):
-    KEYS[r["id"]] = [k for k in r["key_facts"].split(" && ") if k]
+for _f in ("heldout_v3.csv", "heldout_v4.csv"):
+    if os.path.exists(os.path.join(HERE, _f)):
+        for r in csv.DictReader(open(os.path.join(HERE, _f), encoding="utf-8")):
+            KEYS[r["id"]] = [k for k in r["key_facts"].split(" && ") if k]
 NO_BRAND = re.compile(r"(do(es)?n['’]?t|do(es)? not|never) (recommend|name|mention|list|endorse|specify) (any|a specific|specific|particular)", re.I)
 
 
