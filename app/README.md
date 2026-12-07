@@ -3,7 +3,7 @@
 The Gradio app of the Student Admin Assistant, with two tabs:
 
 - **Ask**: answers a question in English from the Service-Public guides (Victor's RAG pipeline, frozen config `rag/config.json`), cites the guide, or refuses. It also shows the question's category (Adem's classifier). When it refuses and the category is known, it links the matching Service-Public theme page.
-- **Classify**: the fine-tuned classifier alone, with its confidence. Below the 0.46 threshold the label is Unclear.
+- **Classify**: the fine-tuned six-category classifier plus a small off-topic check. The label is Unclear if model confidence is below 0.46 or the off-topic score is at least 0.57.
 
 The app only calls `rag/pipeline.py` and `classifier/inference.py`; it does not change what they retrieve, answer, refuse or label. It changes the display only: it removes a leftover `SOURCE: [F…]` line from answers (the cited guide is listed under Sources), and adds a note when the model answered in French.
 
@@ -40,7 +40,7 @@ To update the Space, from the repository root, logged in with `.venv/bin/hf auth
 .venv/bin/python app/deploy_space.py <user>/<space-name>
 ```
 
-`deploy_space.py` copies only the files the app needs (`app/app.py`, `app/classifier_server.py`, `rag/pipeline.py`, `rag/config.json`, `rag/index/`, `classifier/inference.py`, `classifier/rejection.json`), with `app/requirements.txt` (without `spaces`, which the Space installs itself) and a Space README at the root, and uploads them. Use `--dry-run` to see the list without uploading.
+`deploy_space.py` copies only the files the app needs (`app/app.py`, `app/classifier_server.py`, `rag/pipeline.py`, `rag/config.json`, `rag/index/`, `classifier/inference.py`, `classifier/rejection.json`, `classifier/unclear_train.csv`, and `data/labelled_questions.csv`), with `app/requirements.txt` (without `spaces`, which the Space installs itself) and a Space README at the root, and uploads them. Use `--dry-run` to see the list without uploading.
 
 ## Files
 

@@ -1,0 +1,16 @@
+id,set,type,question,source_ids,key_facts,note
+m01,heldout4,answerable,I applied for my residence card online and got an instant confirmation. Does that document prove I'm in France legally?,F36206,\bno\b|not|n't,F36206: the online deposit certificate is not a provisional residence document
+m02,heldout4,answerable,When do I have to apply for the mobility-programme student residence card?,F35796,(4|four) months && (2|two) months,F35796: at the earliest 4 months and at the latest 2 months before the current document expires
+m03,heldout4,answerable,I'm Portuguese and want to live in France for more than three months. Is a residence card compulsory?,F2651; F39,not (compulsory|mandatory|required|obligatory|necessary)|optional|(don't|do not|no) need|not have to|not obliged|not obligatory,F2651/F39: EEA citizens do not need a residence card (optional)
+m04,heldout4,answerable,I'm an EU student and I have a European health insurance card. Is my healthcare covered in France?,F12859; F34441,same (conditions|way|terms)|as (french|those) insured|covered|taken care|reimburs,F12859: with a valid CEAM you are covered like people insured in France
+m05,heldout4,answerable,I have a very low income. Is there free top-up health cover I can get?,F10027,complémentaire santé solidaire|C2S|solidarity,F10027: the complémentaire santé solidaire (C2S)
+m06,heldout4,answerable,My parents are coming from Canada to visit me for two weeks. Will they be covered if they need a doctor?,F17760,their (own )?(health )?insur|home country|country of origin|before (coming|travel|they come|arriving),F17760: non-EEA visitors must check with their own health insurer before coming; most agreements do not cover holiday care
+m07,heldout4,answerable,How do I apply for the first year of a bachelor's degree at a public university in France?,F2861,parcoursup,F2861: through Parcoursup
+m08,heldout4,answerable,How long can I stay in France with a Schengen short-stay visa?,F16146,(3|three) months|90 days,F16146: up to 3 months
+m09,heldout4,answerable,My nationality doesn't need a visa for short trips. Do I still need a long-stay visa to study in France for a year?,F16162,yes|still|must|have to|required,F16162: adults must apply for a long-stay visa even if exempt from the short-stay visa
+m10,heldout4,answerable,I'm finishing my master's in France. Which residence card lets me stay to look for a job?,F2229; F17319,recherche d'emploi|job search|job-seeking|look(ing)? for (a )?job|search(ing)? for (a )?job,F2229: carte de séjour recherche d'emploi/création d'entreprise
+k01,heldout4,no_answer,Where can I buy a cheap second-hand bike in Paris?,,,not in the guides
+k02,heldout4,no_answer,Can I use my student card to get cinema discounts?,,,not in the guides
+k03,heldout4,no_answer,How do I find a part-time tutoring job?,,,"near-miss: work guides cover the right to work, not finding a job"
+k04,heldout4,no_answer,What is the application deadline for a master's at Sciences Po?,,,not in the guides
+k05,heldout4,no_answer,Can I bring my own furniture into my CROUS room?,,,"near-miss: Crous guide covers applying, not furniture"

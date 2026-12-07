@@ -1,9 +1,13 @@
+import csv
 import json
 import os
 from functools import lru_cache
 from pathlib import Path
 
 import torch
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import FeatureUnion, make_pipeline
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 CLASSIFIER_DIR = Path(__file__).resolve().parent
@@ -19,12 +23,38 @@ def _load():
     with (CLASSIFIER_DIR / "rejection.json").open(
         encoding="utf-8"
     ) as file:
-        threshold = json.load(file)["threshold"]
+        settings = json.load(file)
 
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     model = AutoModelForSequenceClassification.from_pretrained(model_id)
     model.eval()
-    return tokenizer, model, threshold
+    return tokenizer, model, settings
+
+
+@lru_cache(maxsize=1)
+def _off_topic_gate():
+    """Learn the small gate from training data only; development and test stay separate."""
+    with (CLASSIFIER_DIR.parent / "data" / "labelled_questions.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as file:
+        in_scope = [row for row in csv.DictReader(file) if row["split"] == "train"]
+    with (CLASSIFIER_DIR / "unclear_train.csv").open(
+        encoding="utf-8-sig", newline=""
+    ) as file:
+        off_topic = list(csv.DictReader(file))
+
+    gate = make_pipeline(
+        FeatureUnion([
+            ("word", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
+            ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True)),
+        ]),
+        LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42),
+    )
+    gate.fit(
+        [row["question"] for row in in_scope + off_topic],
+        [0] * len(in_scope) + [1] * len(off_topic),
+    )
+    return gate
 
 
 def classify(question: str) -> dict:
@@ -37,7 +67,7 @@ def classify(question: str) -> dict:
             "rejected": True,
         }
 
-    tokenizer, model, threshold = _load()
+    tokenizer, model, settings = _load()
     inputs = tokenizer(
         question,
         return_tensors="pt",
@@ -51,11 +81,16 @@ def classify(question: str) -> dict:
     index = probabilities.argmax().item()
     confidence = probabilities[index].item()
     raw_category = model.config.id2label[index]
-    rejected = confidence < threshold
+    off_topic_probability = float(_off_topic_gate().predict_proba([question])[0, 1])
+    low_confidence = confidence < settings["threshold"]
+    off_topic = off_topic_probability >= settings["gate_threshold"]
+    rejected = low_confidence or off_topic
 
     return {
         "category": "Unclear" if rejected else raw_category,
         "confidence": round(confidence, 4),
         "raw_category": raw_category,
         "rejected": rejected,
+        "rejection_reason": "low_confidence" if low_confidence else "off_topic" if off_topic else None,
+        "off_topic_probability": round(off_topic_probability, 4),
     }
