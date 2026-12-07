@@ -179,6 +179,10 @@ def classify_only(question):
         logging.exception("Could not classify a question")
         return "Something went wrong. Please try again."
     if r["rejected"]:
+        if r.get("rejection_reason") == "off_topic":
+            return (f"**Unclear.** This question may be outside the six student-admin areas "
+                    f"(off-topic score {r['off_topic_probability']:.2f}). "
+                    f"The category model's best guess was {r['raw_category']}.")
         return (f"**Unclear.** The model's best guess is {r['raw_category']} with confidence {r['confidence']:.2f}, "
                 f"below the {THRESHOLD} threshold, so the question may be outside the six areas.")
     return f"**{r['category']}** (confidence {r['confidence']:.2f})"
@@ -201,8 +205,9 @@ with gr.Blocks(title="Student Admin Assistant") as demo:
               api_name="ask")
     with gr.Tab("Classify"):
         gr.Markdown("Label a question with its procedure type: Visa & Residence, Work & Internships, Housing, "
-                    "Health, Money & Banking, or Studies & Daily Life. Below the confidence threshold, "
-                    "the label is Unclear. Off-topic questions sometimes still get one of the six labels.")
+                    "Health, Money & Banking, or Studies & Daily Life. The label is Unclear when the "
+                    "category model has low confidence or the off-topic check flags the question. "
+                    "Some off-topic questions may still receive a category.")
         c_question = gr.Textbox(label="Your question")
         c_button = gr.Button("Classify", variant="primary")
         c_result = gr.Markdown()

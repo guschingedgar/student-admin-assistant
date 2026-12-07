@@ -1,5 +1,7 @@
 {
   "model": "classifier/model",
   "threshold": 0.46,
+  "gate_threshold": 0.57,
+  "gate_selected_on": "57 validation questions and 20 separate unclear development questions",
   "selected_on": "57 validation questions and 20 separate unclear development questions"
 }
