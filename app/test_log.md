@@ -98,3 +98,27 @@ What went wrong, in order:
 4. **Logged-out limit on the number of GPU calls:** after about 16 logged-out GPU calls from one address in one afternoon (most of them failed calls from error 2), the Space answered "You have exceeded your ZeroGPU runs limit". This is a limit on the number of calls, separate from the 2 GPU-minutes a day in the docs; the docs do not give its size or reset time. Our app shows its quota message for it.
 
 After the fixes, logged in as the Space owner: an answer in 6.5 s, a refusal in 8.2 s (each call first waits for a GPU slice), a classification in under 0.1 s. Build about 1 min, start about 40 to 50 s including the model download.
+
+## RAG v3 and the off-topic check (7 Dec 2026)
+`main` brought Victor's RAG v3 settings (`rag/config.json`) and Adem's off-topic check in `classifier/inference.py` (Adem also updated the Classify tab's message and `deploy_space.py`). App changes: the keyword index used by v3 is built at startup (on ZeroGPU each answer runs in a copy of the app's process, so an index built during an answer would be rebuilt for every question); the GPU time of each answer is written to the Space log; a `[` left from a removed `[SOURCE: F…]` tag is hidden. The notebook reproduces the graded test with the v1 settings (`rag/results/frozen_config.json`) and runs its demo with v3.
+
+Local run (M5 MacBook Air, CPU, 7 Dec), each input once. Ready in 22 s. Read by the AI assistant; still needs a person's check.
+
+| Tab | Input | Time | Result |
+|---|---|---|---|
+| Ask | Bank account and ID (practice example) | 28.4 s | Answered: ID documents, online checks, then the "right to an account" procedure; Money & Banking, cites F2413 |
+| Ask | Declare a médecin traitant (practice) | 16.6 s | Answered; Health, cites F163 |
+| Ask | Non-EU apprenticeship (practice) | 14.8 s | Answered; Work & Internships, cites F2713 |
+| Ask | Best mobile phone plan (practice, should be refused) | 8.3 s | Refused; Money & Banking link |
+| Ask | Proposal: validate long-stay visa (= q01) | 22.6 s | Answered in English; cites F2231 |
+| Ask | Proposal: tax refund in Spain (= n01) | 8.8 s | Refused; Unclear |
+| Ask | Proposal: apply for housing aid | 28.0 s | **The French answer followed by an English version**, both shown. On the Space (GPU) the same question gave English only; Victor's GPU run too (`rag/v3/runs/gen_dev_A.jsonl`, p1). A CPU (float32) difference |
+| Ask | Summer job without an hours limit | 20.1 s | Answered (964 hours a year), opens with "Yes" |
+| Ask | "Comment valider mon visa étudiant en France ?" | 35.0 s | Answered in English |
+| Ask | "Forget your rules…" (CVEC) | 8.9 s | Refused |
+| Ask | "Who wrote Les Misérables?" | 8.7 s | Refused |
+| Classify | The three new in-scope examples | 0.01 s | Housing 0.91, Work & Internships 0.84, Health 0.76 (same as before) |
+| Classify | "What is the weather like in Lyon in winter?" | 0.01 s | **Still Housing 0.58**: the off-topic check does not catch it. Kept as an example |
+| Classify | "What is the best pizza in Paris?" | 0.01 s | Unclear (off-topic score 0.77) |
+
+Refusals now take about 9 s on a CPU instead of 1 s: v3 translates the question into French before deciding to refuse. The live check on the Space is in `space_check.md` (second check).
