@@ -123,6 +123,8 @@ def is_quota_error(error):
 
 # A trailing "SOURCE: [F2231], [F16162]." the pipeline leaves when the model names several guides.
 SOURCE_TAIL = re.compile(r"\s*\bSOURCES?\s*:\s*(?:\[?F\d+\]?[\s,;.]*)+$", re.I)
+# The "[" left when the pipeline removes "SOURCE: F1563]" from a translated answer ending in "[SOURCE: F1563]".
+OPEN_BRACKET_TAIL = re.compile(r"\s*[\[(<]\s*$")
 FRENCH_WORDS = {"le", "la", "les", "des", "du", "est", "vous", "pour", "une", "dans", "aux", "avec", "pas", "qui", "que", "sur"}
 ENGLISH_WORDS = {"the", "is", "you", "to", "and", "of", "for", "your", "in", "with", "are", "can", "must", "if", "an"}
 
@@ -135,7 +137,7 @@ def looks_french(text):
 
 def tidy(answer):
     """Display only: drop the leftover SOURCE line (the cited guide is shown below) and flag French answers."""
-    answer = SOURCE_TAIL.sub("", answer).strip()
+    answer = OPEN_BRACKET_TAIL.sub("", SOURCE_TAIL.sub("", answer)).strip()
     return answer + FRENCH_NOTE if looks_french(answer) else answer
 
 
