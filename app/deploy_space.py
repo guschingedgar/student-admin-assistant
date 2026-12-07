@@ -81,7 +81,7 @@ def main():
             return
         from huggingface_hub import HfApi
         info = HfApi().upload_folder(folder_path=tmp, repo_id=args.space_id, repo_type="space",
-                                     delete_patterns=["app/**", "rag/**", "classifier/**"],
+                                     delete_patterns=["app/**", "rag/**", "classifier/**", "data/**"],
                                      commit_message="Update app from GitHub")
         print("Uploaded:", info.commit_url)
 

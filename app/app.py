@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 import spaces  # Before torch: on a ZeroGPU Space it must load first. Elsewhere it does nothing.
@@ -50,7 +51,7 @@ EXAMPLES = [
     "Can a non-EU student do an apprenticeship?",
     "What is the best mobile phone plan for students in France?",
 ]
-# New questions, not in any data set. The last one is off-topic: the model still labels it Housing (0.58).
+# New questions, not in any data set. The last one is off-topic.
 CLASSIFY_EXAMPLES = [
     "My landlord still has my deposit two months after I left. What can I do?",
     "Do I need permission to work 15 hours a week during my master's?",
@@ -100,11 +101,18 @@ rag = RAG(RAGIndex.load(ROOT / "rag" / "index"), Embedder(cfg.embedder), cfg,
           reranker=Reranker() if cfg.use_reranker else None,
           llm=HFChatLLM(cfg.llm_model, max_new_tokens=cfg.max_new_tokens))
 classify("warm-up")  # Loads the classifier at startup instead of on the first question.
+if cfg.k_keyword:
+    # Builds the keyword index now. On ZeroGPU each answer runs in a copy of this process, so anything built
+    # during an answer is lost and would be rebuilt, on GPU time, for every question.
+    rag.keyword_search("warm-up", 1)
 
 
 @spaces.GPU(duration=GPU_SECONDS)
 def answer_on_gpu(question):
-    return rag.answer(question)
+    start = time.time()
+    result = rag.answer(question)
+    logging.warning("Answer took %.1f s on the GPU (reason: %s)", time.time() - start, result["reason"])
+    return result
 
 
 def is_quota_error(error):
