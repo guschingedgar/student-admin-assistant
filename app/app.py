@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 import spaces  # Before torch: on a ZeroGPU Space it must load first. Elsewhere it does nothing.
@@ -50,7 +51,7 @@ EXAMPLES = [
     "Can a non-EU student do an apprenticeship?",
     "What is the best mobile phone plan for students in France?",
 ]
-# New questions, not in any data set. The last one is off-topic: the model still labels it Housing (0.58).
+# New questions, not in any data set. The last one is off-topic.
 CLASSIFY_EXAMPLES = [
     "My landlord still has my deposit two months after I left. What can I do?",
     "Do I need permission to work 15 hours a week during my master's?",
@@ -100,11 +101,18 @@ rag = RAG(RAGIndex.load(ROOT / "rag" / "index"), Embedder(cfg.embedder), cfg,
           reranker=Reranker() if cfg.use_reranker else None,
           llm=HFChatLLM(cfg.llm_model, max_new_tokens=cfg.max_new_tokens))
 classify("warm-up")  # Loads the classifier at startup instead of on the first question.
+if cfg.k_keyword:
+    # Builds the keyword index now. On ZeroGPU each answer runs in a copy of this process, so anything built
+    # during an answer is lost and would be rebuilt, on GPU time, for every question.
+    rag.keyword_search("warm-up", 1)
 
 
 @spaces.GPU(duration=GPU_SECONDS)
 def answer_on_gpu(question):
-    return rag.answer(question)
+    start = time.time()
+    result = rag.answer(question)
+    logging.warning("Answer took %.1f s on the GPU (reason: %s)", time.time() - start, result["reason"])
+    return result
 
 
 def is_quota_error(error):
@@ -115,6 +123,8 @@ def is_quota_error(error):
 
 # A trailing "SOURCE: [F2231], [F16162]." the pipeline leaves when the model names several guides.
 SOURCE_TAIL = re.compile(r"\s*\bSOURCES?\s*:\s*(?:\[?F\d+\]?[\s,;.]*)+$", re.I)
+# The "[" left when the pipeline removes "SOURCE: F1563]" from a translated answer ending in "[SOURCE: F1563]".
+OPEN_BRACKET_TAIL = re.compile(r"\s*[\[(<]\s*$")
 FRENCH_WORDS = {"le", "la", "les", "des", "du", "est", "vous", "pour", "une", "dans", "aux", "avec", "pas", "qui", "que", "sur"}
 ENGLISH_WORDS = {"the", "is", "you", "to", "and", "of", "for", "your", "in", "with", "are", "can", "must", "if", "an"}
 
@@ -127,7 +137,7 @@ def looks_french(text):
 
 def tidy(answer):
     """Display only: drop the leftover SOURCE line (the cited guide is shown below) and flag French answers."""
-    answer = SOURCE_TAIL.sub("", answer).strip()
+    answer = OPEN_BRACKET_TAIL.sub("", SOURCE_TAIL.sub("", answer)).strip()
     return answer + FRENCH_NOTE if looks_french(answer) else answer
 
 
