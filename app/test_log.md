@@ -122,3 +122,24 @@ Local run (M5 MacBook Air, CPU, 7 Dec), each input once. Ready in 22 s. Read by 
 | Classify | "What is the best pizza in Paris?" | 0.01 s | Unclear (off-topic score 0.77) |
 
 Refusals now take about 9 s on a CPU instead of 1 s: v3 translates the question into French before deciding to refuse. The live check on the Space is in `space_check.md` (second check).
+
+## New look (11 Dec 2026)
+Display only: a Soft theme in blue and slate with Gradio's bundled IBM Plex fonts, a title banner that says "Student project · not an official service", the warning and log-in hint as two small notes, Answer, Category and Sources in one card, the six categories as a list on the Classify tab, and About as a footer list. The text was shortened but keeps every piece of information. `ask()`, `classify_only()`, the input checks, messages, `tidy()`, the examples and the `ask` / `classify` endpoints are unchanged.
+
+Before (`app` 9dbf48a) and after (`app-frontend`), run locally through the API on the same inputs (M5 MacBook Air, CPU), each once. All 9 outputs are **identical**, character for character:
+
+| Tab | Input | Result (both versions) | Time before / after |
+|---|---|---|---|
+| Ask | Bank account and ID (practice example) | Answered; Money & Banking; cites F2413 | 28.4 s / 28.1 s |
+| Ask | Best mobile phone plan (practice, refused) | Refused; Money & Banking link | 7.4 s / 7.7 s |
+| Ask | "Comment valider mon visa étudiant en France ?" | Answered in English; Visa & Residence; cites F2231 | 31.4 s / 27.4 s |
+| Ask | Empty | "Please type a question." | 0.1 s |
+| Ask | 600 × "a" | Asked to shorten | 0.1 s |
+| Classify | Deposit not returned (example) | Housing 0.91 | |
+| Classify | "What is the best pizza in Paris?" | Unclear (off-topic score 0.77) | |
+| Classify | "What is the weather like in Lyon in winter?" (example) | Housing 0.58 | |
+| Classify | Empty | "Please type a question." | |
+
+Also checked: screenshots at 1280 px and 390 px wide, in light and dark mode; every piece of information of the old page is still on the new one (a script searched the page for each item); text contrast at least 5.1:1 in light mode (with Soft's default blue, buttons were 3.7:1, labels 3.0:1 and links 4.1:1, so these were darkened) and at least 5.1:1 in dark mode (measured on the page). The French note was not shown on these inputs: with RAG v3 the French question is answered in English.
+
+Problem found on the Space, not locally: Hugging Face runs Gradio in SSR mode, where Gradio's block styles load after the app's CSS, so the notes lost their coloured edge and the Sources label its colours. Fixed with `!important` on those rules, and checked locally with `GRADIO_SSR_MODE=true`. The live check is in `space_check.md` (third check).
