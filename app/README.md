@@ -27,6 +27,7 @@ Then open http://127.0.0.1:7860. Run the app from the repository root as shown: 
 - On a CPU, with RAG v3, an answer took 15 to 35 seconds and a refusal about 9 seconds (M5, 7 Dec 2026): v3 calls the answer model two or three times per question (French version of the question, the answer, and a translation when the answer is in French). A classification takes under 0.1 second.
 - On a CPU the answer model runs in float32. Victor's runs were on a GPU in float16, so some answers differ. Example: on the M5 the proposal's housing-aid answer came out in French followed by an English version; on the Space (GPU) it is in English only.
 - On macOS, `app.py` imports `torch` before FAISS on purpose: the other order crashes Python.
+- The page's look (theme and CSS) is set in `app.py` and passed to `demo.launch()`. The Space runs Gradio in SSR mode, which loads styles in a different order; to see the page exactly as on the Space, start the app with `GRADIO_SSR_MODE=true` (needs Node.js).
 
 ## The Hugging Face Space
 

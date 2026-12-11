@@ -62,28 +62,91 @@ MAX_CHARS = 500  # The search model only reads the start of very long inputs.
 GPU_SECONDS = 15  # GPU time reserved per answer on ZeroGPU (answers took under 5 s). Shorter lets more through.
 THRESHOLD = json.loads((ROOT / "classifier" / "rejection.json").read_text())["threshold"]
 
-NOTE = ("**Check the official source.** Answers come from a small AI model and can be wrong, "
-        "even when a source is shown. Read the official page before you act.")
+NOTE = ("**Check the official page before you act.** A small AI model writes these answers, "
+        "and it can be wrong even when it shows a source.")
 QUOTA_TEXT = ("The free GPU time for this demo is used up for now. Visitors who are not logged in "
               "get a small daily allowance. Log in to Hugging Face (free) or try again later. "
               "The Classify tab still works.")
 FRENCH_NOTE = ("\n\n(Note: the model answered in French, although it is told to answer in English. "
                "The official page below is in French too.)")
-LOGIN_TIP = ("**Log in to Hugging Face for more questions.** Each answer uses free GPU time. Visitors who are not "
-             "logged in share a small allowance with everyone on the same network; a free account has its own.")
+LOGIN_TIP = ("**Log in to Hugging Face for more questions.** Each answer uses free GPU time. Logged-out visitors "
+             "share a small allowance with everyone on the same network; a free account has its own.")
 UNCLEAR = "Unclear (outside the six areas, or the model is not sure)"
 ABOUT = """**About this demo.** A student group project for Business Data Science (AIDAMS), not an official service.
 
-Answers come from 73 practical guides of **Service-Public.gouv.fr / DILA**, taken from the open data set
-[Fiches pratiques et ressources de Service-Public.gouv.fr Particuliers](https://www.data.gouv.fr/datasets/fiches-pratiques-et-ressources-de-service-public-gouv-fr-particuliers)
-on data.gouv.fr ([file](https://www.data.gouv.fr/api/1/datasets/r/0ed10f28-d197-4324-97b3-037f625095ac) `vosdroits-latest.zip`,
-version of 21 November 2026), reused under the [Licence Ouverte 2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
-Each source shows the date the guide was last updated. The classifier was also tested on question titles from
-[Expatriates Stack Exchange](https://expatriates.stackexchange.com/) (CC BY-SA).
+- **Data:** 73 practical guides of **Service-Public.gouv.fr / DILA**, from the open data set
+  [Fiches pratiques et ressources de Service-Public.gouv.fr Particuliers](https://www.data.gouv.fr/datasets/fiches-pratiques-et-ressources-de-service-public-gouv-fr-particuliers)
+  on data.gouv.fr ([file](https://www.data.gouv.fr/api/1/datasets/r/0ed10f28-d197-4324-97b3-037f625095ac) `vosdroits-latest.zip`,
+  version of 21 November 2026), reused under the [Licence Ouverte 2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+  Each source shows the date its guide was last updated.
+- **Classifier:** also tested on question titles from [Expatriates Stack Exchange](https://expatriates.stackexchange.com/) (CC BY-SA).
+- **Models:** multilingual-e5-base (search), bge-reranker-v2-m3 (re-scoring), Qwen2.5-1.5B-Instruct (answers)
+  and a fine-tuned DistilBERT ([classifier](https://huggingface.co/adembennjima/student-admin-assistant-classifier)).
+- **Code:** [github.com/guschingedgar/student-admin-assistant](https://github.com/guschingedgar/student-admin-assistant)."""
+BANNER = """<div>
+<span class="tag">Student project · not an official service</span>
+<h1>Student Admin Assistant</h1>
+<p>Questions in English about French admin procedures, for international students.</p>
+</div>"""
+CATEGORIES = """Labels a question with one of six procedure types:
 
-Models: multilingual-e5-base (search), bge-reranker-v2-m3 (re-scoring), Qwen2.5-1.5B-Instruct (answers),
-and a fine-tuned DistilBERT ([classifier](https://huggingface.co/adembennjima/student-admin-assistant-classifier)).
-Code: [github.com/guschingedgar/student-admin-assistant](https://github.com/guschingedgar/student-admin-assistant)."""
+- Visa & Residence
+- Work & Internships
+- Housing
+- Health
+- Money & Banking
+- Studies & Daily Life
+
+**Unclear** means the category model has low confidence or the off-topic check flags the question.
+Some off-topic questions may still receive a category."""
+
+# Look only. Blue and slate, Gradio's bundled IBM Plex fonts (served by the app, no Google Fonts call).
+THEME = gr.themes.Soft(
+    primary_hue="blue", secondary_hue="sky", neutral_hue="slate",
+    font=[gr.themes.LocalFont("IBM Plex Sans", weights=(400, 600, 700)), "ui-sans-serif", "system-ui", "sans-serif"],
+    font_mono=[gr.themes.LocalFont("IBM Plex Mono"), "ui-monospace", "monospace"],
+).set(  # Darker blue than Soft's default, for text contrast of at least 4.5:1 in light mode.
+    background_fill_primary="*neutral_50",  # Soft's own value: a second set() would reset it to white.
+    button_primary_background_fill="*primary_600", button_primary_background_fill_hover="*primary_700",
+    button_primary_background_fill_dark="*primary_600", button_primary_background_fill_hover_dark="*primary_700",
+    block_label_text_color="*primary_700", block_title_text_color="*primary_700",
+    link_text_color="*primary_700", link_text_color_visited="*primary_700",
+    link_text_color_hover="*primary_800", link_text_color_active="*primary_800")
+# Targets only our own elem_id / elem_classes and theme variables, which follow light and dark mode.
+# !important where Gradio's own block styles would win: on Spaces (SSR mode) they load after this CSS.
+CSS = """
+.gradio-container { max-width: 960px !important; margin: 0 auto !important; }
+#banner { padding: 22px 26px; border: 1px solid var(--border-color-primary); border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--primary-100), var(--background-fill-primary) 75%); }
+.dark #banner { background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), var(--background-fill-primary) 75%); }
+#banner h1 { margin: 8px 0 4px; font-size: 1.9rem; font-weight: 700; color: var(--body-text-color); }
+#banner p { margin: 0; color: var(--neutral-600); font-size: 1.05rem; }
+.dark #banner p { color: var(--neutral-300); }
+#banner .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+  color: var(--primary-800); background: var(--primary-200); }
+.dark #banner .tag { color: var(--primary-100); background: rgba(59, 130, 246, 0.3); }
+.note { padding: 8px 14px !important; border-left: 3px solid var(--primary-500) !important;
+  border-radius: var(--radius-md) !important; background: var(--background-fill-secondary) !important; font-size: 0.93rem; }
+.note.warn { border-left-color: #d97706 !important; }
+.note .note { padding: 0 !important; border: 0 !important; background: none !important; }
+.note p { margin: 0 !important; }
+.go { align-self: flex-end; min-height: 44px; }
+.out-label, .out-body { background: var(--block-background-fill) !important; }
+.out-label { padding: 10px 12px 0 !important; }
+.out-label p { display: inline-block; margin: 0 !important; padding: 2px 6px; border-radius: var(--radius-sm);
+  background: var(--block-label-background-fill) !important; color: var(--block-label-text-color) !important;
+  font-size: var(--block-label-text-size); font-weight: var(--block-label-text-weight); }
+.out-body { min-height: 44px; padding: 6px 12px 12px !important; }
+.out-label .out-label, .out-body .out-body { padding: 0 !important; min-height: 0; }
+#categories ul { columns: 2; margin: 6px 0 10px; }
+#about { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--border-color-primary);
+  font-size: 0.88rem; color: var(--body-text-color-subdued); }
+@media (max-width: 600px) {
+  #banner { padding: 16px 18px; }
+  #banner h1 { font-size: 1.5rem; }
+  #banner p { font-size: 0.98rem; }
+}
+"""
 
 # Official Service-Public theme page for each category, shown when no answer is found.
 SP = "https://www.service-public.gouv.fr/particuliers/vosdroits/"
@@ -199,32 +262,36 @@ def classify_only(question):
 
 
 with gr.Blocks(title="Student Admin Assistant") as demo:
-    gr.Markdown("# Student Admin Assistant\n"
-                "Questions in English about French admin procedures for international students.")
+    gr.HTML(BANNER, elem_id="banner", container=False)
     with gr.Tab("Ask"):
-        gr.Markdown("Get an answer from the official Service-Public guides, with its source.\n\n" + NOTE
-                    + "\n\n" + LOGIN_TIP)
-        question = gr.Textbox(label="Your question")
-        button = gr.Button("Ask", variant="primary")
-        answer = gr.Textbox(label="Answer", lines=6, interactive=False)
-        category = gr.Textbox(label="Category", interactive=False)
-        gr.Markdown("**Sources**")
-        sources = gr.Markdown()
-        gr.Examples(EXAMPLES, inputs=question)
+        gr.Markdown("Get an answer from the official Service-Public guides, with its source.")
+        gr.Markdown(NOTE, elem_classes=["note", "warn"])
+        gr.Markdown(LOGIN_TIP, elem_classes=["note"])
+        with gr.Row():
+            question = gr.Textbox(label="Your question", placeholder="Type your question in English",
+                                  scale=5, min_width=240)
+            button = gr.Button("Ask", variant="primary", scale=1, min_width=120, elem_classes="go")
+        with gr.Group():
+            answer = gr.Textbox(label="Answer", lines=6, max_lines=40, interactive=False)
+            category = gr.Textbox(label="Category", interactive=False)
+            gr.Markdown("Sources", elem_classes="out-label")
+            sources = gr.Markdown(elem_classes="out-body")
+        gr.Examples(EXAMPLES, inputs=question, label="Try an example")
         gr.on([button.click, question.submit], ask, inputs=question, outputs=[answer, category, sources],
               api_name="ask")
     with gr.Tab("Classify"):
-        gr.Markdown("Label a question with its procedure type: Visa & Residence, Work & Internships, Housing, "
-                    "Health, Money & Banking, or Studies & Daily Life. The label is Unclear when the "
-                    "category model has low confidence or the off-topic check flags the question. "
-                    "Some off-topic questions may still receive a category.")
-        c_question = gr.Textbox(label="Your question")
-        c_button = gr.Button("Classify", variant="primary")
-        c_result = gr.Markdown()
-        gr.Examples(CLASSIFY_EXAMPLES, inputs=c_question)
+        gr.Markdown(CATEGORIES, elem_id="categories")
+        with gr.Row():
+            c_question = gr.Textbox(label="Your question", placeholder="Type your question in English",
+                                    scale=5, min_width=240)
+            c_button = gr.Button("Classify", variant="primary", scale=1, min_width=120, elem_classes="go")
+        with gr.Group():
+            gr.Markdown("Result", elem_classes="out-label")
+            c_result = gr.Markdown(elem_classes="out-body")
+        gr.Examples(CLASSIFY_EXAMPLES, inputs=c_question, label="Try an example")
         gr.on([c_button.click, c_question.submit], classify_only, inputs=c_question, outputs=c_result,
               api_name="classify")
-    gr.Markdown(ABOUT)
+    gr.Markdown(ABOUT, elem_id="about")
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(theme=THEME, css=CSS)
