@@ -113,6 +113,7 @@ THEME = gr.themes.Soft(
     link_text_color="*primary_700", link_text_color_visited="*primary_700",
     link_text_color_hover="*primary_800", link_text_color_active="*primary_800")
 # Targets only our own elem_id / elem_classes and theme variables, which follow light and dark mode.
+# !important where Gradio's own block styles would win: on Spaces (SSR mode) they load after this CSS.
 CSS = """
 .gradio-container { max-width: 960px !important; margin: 0 auto !important; }
 #banner { padding: 22px 26px; border: 1px solid var(--border-color-primary); border-radius: var(--radius-xl);
@@ -124,16 +125,16 @@ CSS = """
 #banner .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
   color: var(--primary-800); background: var(--primary-200); }
 .dark #banner .tag { color: var(--primary-100); background: rgba(59, 130, 246, 0.3); }
-.note { padding: 8px 14px !important; border-left: 3px solid var(--primary-500); border-radius: var(--radius-md);
-  background: var(--background-fill-secondary); font-size: 0.93rem; }
-.note.warn { border-left-color: #d97706; }
-.note .note { padding: 0 !important; border: 0; background: none; }
+.note { padding: 8px 14px !important; border-left: 3px solid var(--primary-500) !important;
+  border-radius: var(--radius-md) !important; background: var(--background-fill-secondary) !important; font-size: 0.93rem; }
+.note.warn { border-left-color: #d97706 !important; }
+.note .note { padding: 0 !important; border: 0 !important; background: none !important; }
 .note p { margin: 0 !important; }
 .go { align-self: flex-end; min-height: 44px; }
-.out-label, .out-body { background: var(--block-background-fill); }
+.out-label, .out-body { background: var(--block-background-fill) !important; }
 .out-label { padding: 10px 12px 0 !important; }
 .out-label p { display: inline-block; margin: 0 !important; padding: 2px 6px; border-radius: var(--radius-sm);
-  background: var(--block-label-background-fill); color: var(--block-label-text-color);
+  background: var(--block-label-background-fill) !important; color: var(--block-label-text-color) !important;
   font-size: var(--block-label-text-size); font-weight: var(--block-label-text-weight); }
 .out-body { min-height: 44px; padding: 6px 12px 12px !important; }
 .out-label .out-label, .out-body .out-body { padding: 0 !important; min-height: 0; }
