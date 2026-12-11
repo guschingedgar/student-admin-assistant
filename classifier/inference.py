@@ -11,6 +11,7 @@ from sklearn.pipeline import FeatureUnion, make_pipeline
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 CLASSIFIER_DIR = Path(__file__).resolve().parent
+SHORT_WORD_LIMIT = 5
 
 
 @lru_cache(maxsize=1)
@@ -31,9 +32,9 @@ def _load():
     return tokenizer, model, settings
 
 
-@lru_cache(maxsize=1)
-def _off_topic_gate():
-    """Learn the small gate from training data only; development and test stay separate."""
+@lru_cache(maxsize=2)
+def _off_topic_gate(short=False):
+    """Fit the regular or short-question gate from training examples only."""
     with (CLASSIFIER_DIR.parent / "data" / "labelled_questions.csv").open(
         encoding="utf-8-sig", newline=""
     ) as file:
@@ -43,6 +44,16 @@ def _off_topic_gate():
     ) as file:
         off_topic = list(csv.DictReader(file))
 
+    in_questions = [row["question"] for row in in_scope]
+    off_questions = [row["question"] for row in off_topic]
+    if short:
+        with (CLASSIFIER_DIR / "short_gate_train.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as file:
+            extra = list(csv.DictReader(file))
+        in_questions += [row["question"] for row in extra if row["label"] == "Valid"]
+        off_questions += [row["question"] for row in extra if row["label"] == "Unclear"]
+
     gate = make_pipeline(
         FeatureUnion([
             ("word", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
@@ -51,8 +62,8 @@ def _off_topic_gate():
         LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42),
     )
     gate.fit(
-        [row["question"] for row in in_scope + off_topic],
-        [0] * len(in_scope) + [1] * len(off_topic),
+        in_questions + off_questions,
+        [0] * len(in_questions) + [1] * len(off_questions),
     )
     return gate
 
@@ -81,7 +92,10 @@ def classify(question: str) -> dict:
     index = probabilities.argmax().item()
     confidence = probabilities[index].item()
     raw_category = model.config.id2label[index]
-    off_topic_probability = float(_off_topic_gate().predict_proba([question])[0, 1])
+    off_topic_probability = float(
+        _off_topic_gate(short=len(question.split()) <= SHORT_WORD_LIMIT)
+        .predict_proba([question])[0, 1]
+    )
     low_confidence = confidence < settings["threshold"]
     off_topic = off_topic_probability >= settings["gate_threshold"]
     rejected = low_confidence or off_topic
