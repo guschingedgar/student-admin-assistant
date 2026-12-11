@@ -94,3 +94,12 @@ Summary of the change:
 - Worse: two questions the v1 settings refused are now answered wrongly (s05, s07): v3 answers more questions, and these two wrongly. s07 cites an unrelated guide.
 - Unchanged: off-topic, manipulative, empty and too-long inputs are handled as before.
 - These are 18 inputs, not an evaluation score. Victor's v3 checks on new questions are in `rag/v3/README.md`.
+
+## Third check: new look (11 Dec 2026)
+
+Display-only change (see `test_log.md`, "New look"). Run by the AI assistant (Claude) on a MacBook; times are the full round trip. A handful of inputs only, to save GPU runs.
+
+- **16:13, Space commit `2299b9f` (app `6547bc4`):** ready about 1 minute after the upload. Logged in as the owner, through the API: s01 (visa) answered in 7.5 s, Visa & Residence, cites F2231; s02 (tax refund in Spain) refused in 1.8 s, Unclear, no source; Classify "My landlord still has my deposit…" Housing (0.91) in 0.7 s. GPU time in the Space log: 4.6 s and 1.2 s. In a logged-out browser (headless Chrome), one answer at laptop size and one refusal at phone size displayed correctly, but the notes and the Sources label were missing their styles (SSR mode, see `test_log.md`).
+- **16:20, Space commit `c4955dc` (app `0f02a16`, the style fix):** the previous version kept serving during the rebuild. Logged in as the owner, through the API: "How do I declare a médecin traitant?" answered in 6.8 s, Health, cites F163; "Who wrote Les Misérables?" refused in 7.9 s, Unclear, no source; empty input on both tabs: "Please type a question."; Classify "What is the weather like in Lyon in winter?" Housing (0.58), as before. Logged-out browser: the page at 1280 px and 390 px, light and dark, with one answer (bank account, F2413) and one classification ("What is the best pizza in Paris?", Unclear 0.77). Notes, results card and labels displayed as in the local check. No errors in the Space log.
+- The Space's 13 files are identical to what `deploy_space.py --dry-run` builds from `app` at `0f02a16` (compared by SHA-256).
+- On the direct `*.hf.space` address, Hugging Face's own name badge sits over the top-right corner of the banner at phone width. On huggingface.co/spaces/jawadmallat/student-admin-assistant, the address to give the professor, the badge is in the page header instead (checked at phone size).
