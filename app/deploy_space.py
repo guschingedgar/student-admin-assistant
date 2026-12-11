@@ -21,6 +21,7 @@ FILES = [
     "classifier/inference.py",
     "classifier/rejection.json",
     "classifier/unclear_train.csv",
+    "classifier/short_gate_train.csv",
     "data/labelled_questions.csv",
 ]
 GITHUB = "https://github.com/guschingedgar/student-admin-assistant"
